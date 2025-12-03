@@ -88,34 +88,38 @@ defineExpose({
   left: 0;
   width: 100%;
   height: 100%;
-  background: #141414;
+  background: radial-gradient(90% 90% at 20% 20%, rgba(34, 211, 238, 0.12), transparent 40%),
+              radial-gradient(70% 90% at 80% 0%, rgba(249, 115, 22, 0.12), transparent 38%),
+              #040710;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Futura', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .loading-container {
   text-align: center;
-  color: white;
+  color: #e7ecff;
   max-width: 400px;
-  padding: 20px;
+  padding: 24px;
 }
 
 .loading-spinner {
   width: 60px;
   height: 60px;
-  border: 4px solid #333;
-  border-top: 4px solid #667eea;
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  border-top: 4px solid #22d3ee;
+  border-right: 4px solid #f97316;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 20px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
 }
 
 .loading-text {
   font-size: 18px;
-  color: #667eea;
+  color: #e7ecff;
   margin-bottom: 10px;
   font-weight: 500;
   line-height: 1.4;
@@ -123,14 +127,14 @@ defineExpose({
 
 .loading-subtitle {
   font-size: 14px;
-  color: #999;
+  color: #9fb2d6;
   margin-bottom: 20px;
 }
 
 .loading-progress {
   width: 100%;
   height: 4px;
-  background: #333;
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   margin: 20px auto;
   overflow: hidden;
@@ -138,13 +142,13 @@ defineExpose({
 
 .loading-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
+  background: linear-gradient(90deg, #22d3ee, #f97316);
   transition: width 0.3s ease;
   border-radius: 2px;
 }
 
 .loading-details {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   padding: 15px;
   margin-top: 20px;
@@ -162,11 +166,11 @@ defineExpose({
 }
 
 .detail-label {
-  color: #999;
+  color: #8ea2c9;
 }
 
 .detail-value {
-  color: #667eea;
+  color: #22d3ee;
   font-weight: 500;
 }
 

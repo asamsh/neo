@@ -1,102 +1,36 @@
 /*  */
-.nowrap{
-  white-space: nowrap;
-}
+/* 全局基础与动画 */
+.nowrap { white-space: nowrap; }
+.flex { display: flex; align-items: center; }
+.flex-column { display: flex; flex-direction: column; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-around { display: flex; align-items: center; justify-content: space-around; }
 
-/********************************弹性盒模型********************************/
-.flex {
-  display: flex;
-  display: -o-flex;
-  display: -ms-flex;
-  display: -moz-flex;
-  display: -webkit-flex;
-  align-items: center;
-}
-
-.flex-column {
-  display: flex;
-  display: -o-flex;
-  display: -ms-flex;
-  display: -moz-flex;
-  display: -webkit-flex;
-  flex-direction: column;
-}
-
-.flex-between {
-  display: flex;
-  display: -o-flex;
-  display: -ms-flex;
-  display: -moz-flex;
-  display: -webkit-flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.flex-around {
-  display: flex;
-  display: -o-flex;
-  display: -ms-flex;
-  display: -moz-flex;
-  display: -webkit-flex;
-  align-items: center;
-  justify-content: space-around;
-}
-
-/********************************遮罩********************************/
+/* 遮罩 */
 .model_01 {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, .5);
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+  backdrop-filter: blur(6px);
   z-index: 3000;
 }
 
-/*遮罩背景*/
-/*遮罩背景动画*/
 .model-enter-from,
-.model-leave-to {
-  opacity: 0;
-}
-
+.model-leave-to { opacity: 0; }
 .model-leave-from,
-.model-enter-to {
-  opacity: 1;
-}
-
+.model-enter-to { opacity: 1; }
 .model-enter-active,
-.model-leave-active {
-  transition: opacity .5s;
-}
+.model-leave-active { transition: opacity .5s; }
 
-/*底部弹出动画*/
+/* 底部弹出动画 */
 .listFade-enter-active,
-.listFade-leave-active {
-  transform: translate3d(0, 0, 0)
-}
-
+.listFade-leave-active { transform: translate3d(0, 0, 0) }
 .listFade-enter-from,
-.listFade-leave-to {
-  transform: translate3d(0, 100%, 0);
-}
+.listFade-leave-to { transform: translate3d(0, 100%, 0); }
 
-.toast-enter-active {
-  transition: all .3s;
-  opacity: 1;
-  transform: translate3d(-50%, -50%, 0);
-}
-
-.toast-enter {
-  transition: all .3s;
-  opacity: 0;
-  transform: translate3d(-50%, 100%, 0);
-}
-
-.toast-leave-active {
-  transition: all .3s;
-  opacity: 0;
-}
+.toast-enter-active { transition: all .3s; opacity: 1; transform: translate3d(-50%, -50%, 0); }
+.toast-enter { transition: all .3s; opacity: 0; transform: translate3d(-50%, 100%, 0); }
+.toast-leave-active { transition: all .3s; opacity: 0; }
 
 /*
   页面切换动画
@@ -139,10 +73,7 @@
 
 
 
-* {
-  margin: 0;
-  padding: 0;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 h1,
 h2,
@@ -234,30 +165,55 @@ html,
 body {
   font-size: 12px;
   min-height: 100%;
-  font-family: 'PingFang SC,Helvetica Neue', Helvetica, sans-serif;
+  font-family: 'Futura', 'Space Grotesk', 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   position: relative;
+  color: var(--neo-text, #e7ecff);
+  background: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08), transparent 30%),
+              radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.06), transparent 25%),
+              #060a17;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.12), transparent 30%),
+              radial-gradient(circle at 75% 60%, rgba(14, 165, 233, 0.14), transparent 35%),
+              radial-gradient(circle at 65% 20%, rgba(249, 115, 22, 0.08), transparent 25%);
+  filter: blur(60px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+body::after {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.45), transparent 60%);
+  opacity: 0.6;
 }
 
 
 .container {
-  /* height: 100vh; */
   width: 100vw;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
   align-items: baseline;
+}
 
-  .content {
-    width: 100%;
-    flex: 1;
-    overflow: auto;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    align-items: baseline;
-    box-sizing: border-box;
-  }
+.container .content {
+  width: 100%;
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: baseline;
+  box-sizing: border-box;
 }
 
 .maskBg {

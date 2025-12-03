@@ -259,7 +259,7 @@ onMounted(() => {
 // 使用全局样式 .page-content-container，无需重复定义
 
 .transactions-card {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 16px;
   padding: 32px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -281,7 +281,7 @@ onMounted(() => {
   .title {
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: #f5f7ff;
     
     .mobile & {
       font-size: 20px;
@@ -290,7 +290,7 @@ onMounted(() => {
 }
 
 .filter-section {
-  background: #fafafa;
+  background: rgba(255, 255, 255, 0.03);
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 24px;
@@ -310,7 +310,7 @@ onMounted(() => {
     .filter-label {
       display: block;
       font-size: 14px;
-      color: #666;
+      color: #9fb2d6;
       margin-bottom: 8px;
     }
     
@@ -318,14 +318,14 @@ onMounted(() => {
       width: 100%;
       height: 40px;
       padding: 0 12px;
-      border: 1px solid #e0e0e0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 6px;
       font-size: 14px;
       box-sizing: border-box;
       
       &:focus {
         outline: none;
-        border-color: #1890ff;
+        border-color: #22d3ee;
       }
     }
   }
@@ -353,10 +353,10 @@ onMounted(() => {
     gap: 12px;
     
     .transaction-card {
-      background: #fafafa;
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 8px;
       padding: 16px;
-      border: 1px solid #f0f0f0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       
       .card-header {
         display: flex;
@@ -367,7 +367,7 @@ onMounted(() => {
         .transaction-id {
           font-size: 14px;
           font-weight: 500;
-          color: #333;
+          color: #f5f7ff;
         }
         
         .transaction-status {
@@ -376,18 +376,18 @@ onMounted(() => {
           font-size: 12px;
           
           &.status-success {
-            background: #f6ffed;
-            color: #52c41a;
+            background: rgba(52, 211, 153, 0.16);
+            color: #34d399;
           }
           
           &.status-processing {
-            background: #e6f7ff;
-            color: #1890ff;
+            background: rgba(34, 211, 238, 0.14);
+            color: #22d3ee;
           }
           
           &.status-rejected {
-            background: #fff2f0;
-            color: #ff4d4f;
+            background: rgba(248, 113, 113, 0.18);
+            color: #fca5a5;
           }
         }
       }
@@ -400,12 +400,12 @@ onMounted(() => {
           font-size: 14px;
           
           .item-label {
-            color: #666;
+            color: #9fb2d6;
             white-space: nowrap;
           }
           
           .item-value {
-            color: #333;
+            color: #f5f7ff;
             font-weight: 500;
           }
         }
@@ -424,30 +424,30 @@ onMounted(() => {
       border-collapse: collapse;
       
       thead {
-        background: #fafafa;
+        background: rgba(255, 255, 255, 0.03);
         
         th {
           padding: 12px;
           text-align: left;
           font-size: 14px;
           font-weight: 600;
-          color: #333;
-          border-bottom: 2px solid #f0f0f0;
+          color: #f5f7ff;
+          border-bottom: 2px solid rgba(255, 255, 255, 0.08);
         }
       }
       
       tbody {
         tr {
-          border-bottom: 1px solid #f0f0f0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           
           &:hover {
-            background: #fafafa;
+            background: rgba(255, 255, 255, 0.03);
           }
           
           td {
             padding: 12px;
             font-size: 14px;
-            color: #666;
+            color: #9fb2d6;
             
             .status-badge {
               padding: 4px 12px;
@@ -455,18 +455,18 @@ onMounted(() => {
               font-size: 12px;
               
               &.status-success {
-                background: #f6ffed;
-                color: #52c41a;
+                background: rgba(52, 211, 153, 0.16);
+                color: #34d399;
               }
               
               &.status-processing {
-                background: #e6f7ff;
-                color: #1890ff;
+                background: rgba(34, 211, 238, 0.14);
+                color: #22d3ee;
               }
               
               &.status-rejected {
-                background: #fff2f0;
-                color: #ff4d4f;
+                background: rgba(248, 113, 113, 0.18);
+                color: #fca5a5;
               }
             }
           }

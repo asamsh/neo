@@ -77,7 +77,6 @@ const handleStartKyc = async () => {
 <style lang="scss" scoped>
 .kyc-start {
   min-height: 100vh;
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .kyc-container {
@@ -97,10 +96,10 @@ const handleStartKyc = async () => {
 }
 
 .kyc-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   max-width: 600px;
   width: 100%;
   margin: 0 auto;
@@ -130,8 +129,8 @@ const handleStartKyc = async () => {
   
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
     margin-bottom: 8px;
     
     .mobile & {
@@ -141,7 +140,7 @@ const handleStartKyc = async () => {
   
   .subtitle {
     font-size: 14px;
-    color: #666;
+    color: #9fb2d6;
     
     .mobile & {
       font-size: 12px;
@@ -155,8 +154,8 @@ const handleStartKyc = async () => {
     
     .section-title {
       font-size: 16px;
-      font-weight: 600;
-      color: #333;
+      font-weight: 700;
+      color: #f5f7ff;
       margin-bottom: 16px;
       
       .mobile & {
@@ -171,7 +170,7 @@ const handleStartKyc = async () => {
       
       li {
         font-size: 14px;
-        color: #666;
+        color: #d7deef;
         line-height: 1.8;
         margin-bottom: 12px;
         padding-left: 8px;

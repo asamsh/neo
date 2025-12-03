@@ -215,16 +215,14 @@ onMounted(() => {
 <style lang="scss" scoped>
 .account-balance {
   min-height: 100vh;
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
-// 使用全局样式 .page-content-container，无需重复定义
-
 .balance-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   width: 100%;
   
   .mobile & {
@@ -237,12 +235,12 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
     
     .mobile & {
       font-size: 20px;
@@ -258,91 +256,83 @@ onMounted(() => {
   .loading-text,
   .empty-text {
     font-size: 14px;
-    color: #999;
+    color: #9fb2d6;
   }
 }
 
 .balance-content {
   .balance-main {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     
     .balance-amount {
       text-align: center;
-      padding: 40px 20px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 12px;
-      color: #fff;
-      margin-bottom: 24px;
+      padding: 32px 20px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(14, 165, 233, 0.16));
+      border-radius: 14px;
+      color: #f5f7ff;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       
       .amount-label {
         font-size: 14px;
         opacity: 0.9;
         margin-bottom: 12px;
+        color: #d7deef;
       }
       
       .amount-value {
-        font-size: 48px;
-        font-weight: 600;
+        font-size: 40px;
+        font-weight: 700;
         line-height: 1.2;
         margin-bottom: 8px;
         
         .mobile & {
-          font-size: 36px;
+          font-size: 32px;
         }
       }
       
       .amount-currency {
         font-size: 16px;
         opacity: 0.9;
+        color: #d7deef;
       }
     }
     
     .balance-details {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 12px;
       
       .mobile & {
         grid-template-columns: 1fr;
       }
       
       .detail-card {
-        background: #fafafa;
-        border-radius: 8px;
-        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        padding: 16px;
         text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
         
         .detail-label {
-          font-size: 14px;
-          color: #666;
-          margin-bottom: 12px;
+          font-size: 13px;
+          color: #9fb2d6;
+          margin-bottom: 10px;
         }
         
         .detail-value {
-          font-size: 20px;
-          font-weight: 600;
-          color: #333;
+          font-size: 18px;
+          font-weight: 700;
+          color: #f5f7ff;
           
           &.status {
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 13px;
             display: inline-block;
-            
-            &.status-active {
-              background: #f6ffed;
-              color: #52c41a;
-            }
-            
-            &.status-pending {
-              background: #fffbe6;
-              color: #faad14;
-            }
-            
-            &.status-closed {
-              background: #fff2f0;
-              color: #ff4d4f;
-            }
+            background: rgba(34, 211, 238, 0.16);
+            color: #22d3ee;
+            border: 1px solid rgba(34, 211, 238, 0.32);
           }
         }
       }
@@ -360,13 +350,11 @@ onMounted(() => {
     
     :deep(.mbutton) {
       height: 48px;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
     }
   }
 }
-
-// 使用全局样式，无需重复定义
 </style>
 

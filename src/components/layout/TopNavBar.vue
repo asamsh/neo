@@ -81,32 +81,34 @@ const handleLogout = () => {
 
 <style lang="scss" scoped>
 .top-nav-bar {
-  height: 64px;
-  background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  height: 72px;
+  background: linear-gradient(120deg, rgba(10, 14, 28, 0.92), rgba(10, 14, 28, 0.82));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 28px;
   position: fixed;
   top: 0;
   right: 0;
   z-index: 99;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   transition: left 0.3s;
+  backdrop-filter: blur(12px);
 
   .nav-left {
     .logo {
       .logo-text {
         font-size: 20px;
-        font-weight: 600;
-        color: #1890ff;
+        font-weight: 700;
+        color: #e7ecff;
+        letter-spacing: 0.6px;
       }
 
       .page-title {
         font-size: 18px;
-        font-weight: 500;
-        color: #333;
+        font-weight: 600;
+        color: #e7ecff;
       }
     }
   }
@@ -125,8 +127,8 @@ const handleLogout = () => {
     .user-info {
       .user-name {
         font-size: 14px;
-        color: #333;
-        font-weight: 500;
+        color: #cfd6ea;
+        font-weight: 600;
       }
     }
 
@@ -140,16 +142,19 @@ const handleLogout = () => {
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 8px;
+        border-radius: 12px;
         cursor: pointer;
         transition: all 0.3s;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
 
         &:hover {
-          background: #f5f5f5;
+          background: rgba(255, 255, 255, 0.08);
+          transform: translateY(-1px);
         }
 
         :deep(i) {
-          color: #666;
+          color: #e7ecff;
         }
       }
     }

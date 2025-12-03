@@ -175,11 +175,9 @@ onMounted(() => {
 <style lang="scss" scoped>
 .kyc-status {
   min-height: calc(100vh - 48px);
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .status-container {
-  
   &.mobile {
     padding: 12px;
   }
@@ -192,10 +190,11 @@ onMounted(() => {
 }
 
 .status-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto;
@@ -208,7 +207,7 @@ onMounted(() => {
 
 .status-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   
   .icon-wrapper {
     margin-bottom: 16px;
@@ -221,24 +220,12 @@ onMounted(() => {
         font-size: 48px;
       }
     }
-    
-    &.success .icon {
-      filter: hue-rotate(120deg);
-    }
-    
-    &.error .icon {
-      filter: hue-rotate(0deg);
-    }
-    
-    &.warning .icon {
-      filter: hue-rotate(60deg);
-    }
   }
   
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
     
     .mobile & {
       font-size: 20px;
@@ -249,44 +236,25 @@ onMounted(() => {
 .status-content {
   .status-info {
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     
     .status-badge {
       display: inline-block;
       padding: 8px 24px;
       border-radius: 20px;
       font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
       
-      &.success {
-        background: #f6ffed;
-        color: #52c41a;
-        border: 1px solid #b7eb8f;
-      }
-      
-      &.error {
-        background: #fff2f0;
-        color: #ff4d4f;
-        border: 1px solid #ffccc7;
-      }
-      
-      &.warning {
-        background: #fffbe6;
-        color: #faad14;
-        border: 1px solid #ffe58f;
-      }
-      
-      &.default {
-        background: #f5f5f5;
-        color: #666;
-        border: 1px solid #d9d9d9;
-      }
+      &.success { background: rgba(52, 211, 153, 0.18); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+      &.error { background: rgba(248, 113, 113, 0.18); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+      &.warning { background: rgba(250, 173, 20, 0.18); color: #fbbf24; border: 1px solid rgba(250, 173, 20, 0.35); }
+      &.default { background: rgba(255, 255, 255, 0.08); color: #d7deef; border: 1px solid rgba(255, 255, 255, 0.12); }
     }
     
     .status-desc {
       font-size: 14px;
-      color: #666;
+      color: #d7deef;
       line-height: 1.6;
       
       .mobile & {
@@ -296,16 +264,17 @@ onMounted(() => {
   }
   
   .kyc-details {
-    background: #fafafa;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 32px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     
     .detail-item {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 14px;
       
       &:last-child {
@@ -313,12 +282,12 @@ onMounted(() => {
       }
       
       .label {
-        color: #666;
+        color: #9fb2d6;
       }
       
       .value {
-        color: #333;
-        font-weight: 500;
+        color: #f5f7ff;
+        font-weight: 600;
       }
     }
   }
@@ -331,9 +300,9 @@ onMounted(() => {
     :deep(.mbutton) {
       width: 100%;
       height: 48px;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
     }
   }
 }
@@ -347,4 +316,5 @@ onMounted(() => {
   }
 }
 </style>
+
 

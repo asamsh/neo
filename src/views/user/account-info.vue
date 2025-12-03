@@ -180,12 +180,18 @@ onMounted(() => {
 <style lang="scss" scoped>
 .account-info {
   min-height: 100vh;
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 // 使用全局样式 .page-content-container，无需重复定义
 
 // 使用全局样式 .info-card, .info-header，无需重复定义
+.info-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
 
 .loading-wrapper,
 .empty-wrapper {
@@ -201,16 +207,17 @@ onMounted(() => {
 
 .info-content {
   .info-section {
-    background: #fafafa;
-    border-radius: 8px;
-    padding: 24px;
-    margin-bottom: 32px;
-    
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
     .info-item {
       display: flex;
       justify-content: space-between;
       padding: 16px 0;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 14px;
       
       &:last-child {
@@ -218,13 +225,13 @@ onMounted(() => {
       }
       
       .label {
-        color: #666;
+        color: #9fb2d6;
         font-weight: 500;
         min-width: 100px;
       }
       
       .value {
-        color: #333;
+        color: #f5f7ff;
         text-align: right;
         flex: 1;
         
@@ -234,18 +241,21 @@ onMounted(() => {
           font-size: 12px;
           
           &.status-active {
-            background: #f6ffed;
-            color: #52c41a;
+            background: rgba(52, 211, 153, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.35);
           }
           
           &.status-pending {
-            background: #fffbe6;
-            color: #faad14;
+            background: rgba(250, 173, 20, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(250, 173, 20, 0.35);
           }
           
           &.status-closed {
-            background: #fff2f0;
-            color: #ff4d4f;
+            background: rgba(148, 163, 184, 0.18);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.32);
           }
         }
       }

@@ -359,7 +359,7 @@ watch(() => props.modelValue, (newValue) => {
 .topup-modal-container {
   width: 100%;
   max-width: 600px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 16px 16px 0 0;
   display: flex;
   flex-direction: column;
@@ -377,13 +377,13 @@ watch(() => props.modelValue, (newValue) => {
     align-items: center;
     justify-content: space-between;
     padding: 20px 16px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
 
     .topup-modal-title {
       font-size: 18px;
       font-weight: 600;
-      color: #333;
+      color: #f5f7ff;
       margin: 0;
     }
 
@@ -392,14 +392,14 @@ watch(() => props.modelValue, (newValue) => {
       border: none;
       padding: 4px;
       cursor: pointer;
-      color: #666;
+      color: #9fb2d6;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: color 0.3s;
 
       &:hover {
-        color: #333;
+        color: #f5f7ff;
       }
     }
   }
@@ -418,18 +418,18 @@ watch(() => props.modelValue, (newValue) => {
         .form-label {
           display: block;
           font-size: 14px;
-          color: #666;
+          color: #9fb2d6;
           margin-bottom: 8px;
           font-weight: 500;
         }
 
         .form-input {
           width: 100%;
-          border: 1px solid #e0e0e0;
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 8px;
           padding: 12px 16px;
           font-size: 14px;
-          color: #333;
+          color: #f5f7ff;
           transition: border-color 0.3s;
           box-sizing: border-box;
 
@@ -446,12 +446,12 @@ watch(() => props.modelValue, (newValue) => {
         .amount-input-wrapper {
           .amount-input {
             width: 100%;
-            border: 1px solid #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 8px;
             padding: 16px;
             font-size: 18px;
             font-weight: 600;
-            color: #333;
+            color: #f5f7ff;
             transition: border-color 0.3s;
             box-sizing: border-box;
 
@@ -483,7 +483,7 @@ watch(() => props.modelValue, (newValue) => {
     .topup-step-result {
       .topup-info {
         .info-card {
-          background: #fafafa;
+          background: rgba(255, 255, 255, 0.03);
           border-radius: 12px;
           padding: 20px;
           margin-bottom: 16px;
@@ -491,12 +491,12 @@ watch(() => props.modelValue, (newValue) => {
           .info-section-title {
             font-size: 16px;
             font-weight: 600;
-            color: #333;
+            color: #f5f7ff;
             margin-bottom: 12px;
           }
 
           .deposit-address-box {
-            background: #fff;
+            background: rgba(255, 255, 255, 0.04);
             border: 2px solid #1890ff;
             border-radius: 8px;
             padding: 12px;
@@ -508,7 +508,7 @@ watch(() => props.modelValue, (newValue) => {
             .address-text {
               flex: 1;
               font-size: 13px;
-              color: #333;
+              color: #f5f7ff;
               word-break: break-all;
               font-family: monospace;
               font-weight: 500;
@@ -526,7 +526,7 @@ watch(() => props.modelValue, (newValue) => {
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
             &:last-child {
               border-bottom: none;
@@ -534,12 +534,12 @@ watch(() => props.modelValue, (newValue) => {
 
             .info-label {
               font-size: 14px;
-              color: #666;
+              color: #9fb2d6;
             }
 
             .info-value {
               font-size: 14px;
-              color: #333;
+              color: #f5f7ff;
               font-weight: 500;
               text-align: right;
 
@@ -590,7 +590,7 @@ watch(() => props.modelValue, (newValue) => {
           .warning-text {
             flex: 1;
             font-size: 13px;
-            color: #666;
+            color: #9fb2d6;
             line-height: 1.6;
 
             p {
@@ -602,7 +602,7 @@ watch(() => props.modelValue, (newValue) => {
             }
 
             strong {
-              color: #333;
+              color: #f5f7ff;
               font-weight: 600;
             }
           }

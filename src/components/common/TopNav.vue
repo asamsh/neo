@@ -92,16 +92,18 @@ export default {
   left: 0;
   right: 0;
   z-index: 1000;
-  height: 48px;
-  background: linear-gradient(359deg, #eef3fd 0%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 添加阴影，增强固定效果 */
+  height: 56px;
+  background: linear-gradient(120deg, rgba(10, 14, 28, 0.9), rgba(10, 14, 28, 0.82));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
 
   .nav-left {
     position: absolute;
 
     .goback {
       width: 70px;
-      height: 48px;
+      height: 56px;
 
       i {
         font-size: 16px;
@@ -114,13 +116,13 @@ export default {
 
     .logo {
       min-width: 70px;
-      height: 48px;
+      height: 56px;
       padding-left: 12px;
 
       .logo-text {
         font-size: 18px;
-        font-weight: 600;
-        color: #1890ff;
+        font-weight: 700;
+        color: #e7ecff;
       }
     }
   }
@@ -131,7 +133,9 @@ export default {
     transform: translateX(-50%);
 
     &>span {
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e7ecff;
     }
 
     .nav-icon {

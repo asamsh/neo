@@ -205,10 +205,10 @@ const handleSubmit = async () => {
 }
 
 .setup-card {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 16px;
   padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   max-width: 600px;
   width: 100%;
   margin: 0 auto;
@@ -226,7 +226,7 @@ const handleSubmit = async () => {
   .title {
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: #f5f7ff;
     margin-bottom: 8px;
     
     .mobile & {
@@ -236,7 +236,7 @@ const handleSubmit = async () => {
   
   .subtitle {
     font-size: 14px;
-    color: #666;
+    color: #9fb2d6;
     
     .mobile & {
       font-size: 12px;
@@ -253,7 +253,7 @@ const handleSubmit = async () => {
     .section-title {
       font-size: 16px;
       font-weight: 600;
-      color: #333;
+      color: #f5f7ff;
       margin-bottom: 20px;
       
       .required {
@@ -269,7 +269,7 @@ const handleSubmit = async () => {
     .form-label {
       display: block;
       font-size: 14px;
-      color: #333;
+      color: #f5f7ff;
       margin-bottom: 8px;
       font-weight: 500;
       
@@ -282,7 +282,7 @@ const handleSubmit = async () => {
       width: 100%;
       height: 48px;
       padding: 0 16px;
-      border: 1px solid #e0e0e0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
       font-size: 14px;
       transition: all 0.3s;
@@ -295,7 +295,7 @@ const handleSubmit = async () => {
       }
       
       &::placeholder {
-        color: #999;
+        color: #9fb2d6;
       }
     }
   }

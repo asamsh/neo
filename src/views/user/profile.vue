@@ -125,10 +125,11 @@ const handleLogout = () => {
 // 使用全局样式 .page-content-container，无需重复定义
 
 .profile-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 
   .mobile & {
     padding: 24px 16px;
@@ -141,8 +142,8 @@ const handleLogout = () => {
 
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
 
     .mobile & {
       font-size: 20px;
@@ -154,10 +155,10 @@ const handleLogout = () => {
   .section-title {
     font-size: 16px;
     font-weight: 600;
-    color: #333;
+    color: #f5f7ff;
     margin-bottom: 16px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .info-section {
@@ -167,7 +168,7 @@ const handleLogout = () => {
       display: flex;
       justify-content: space-between;
       padding: 12px 0;
-      border-bottom: 1px solid #f5f5f5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
       &:last-child {
         border-bottom: none;
@@ -175,14 +176,14 @@ const handleLogout = () => {
 
       .label {
         font-size: 14px;
-        color: #666;
+        color: #9fb2d6;
         white-space: nowrap;
       }
 
       .value {
         font-size: 14px;
-        color: #333;
-        font-weight: 500;
+        color: #f5f7ff;
+        font-weight: 600;
         text-align: right;
       }
     }
@@ -196,14 +197,14 @@ const handleLogout = () => {
         display: flex;
         align-items: center;
         padding: 16px;
-        background: #fafafa;
+        background: rgba(255, 255, 255, 0.03);
         border-radius: 8px;
         margin-bottom: 12px;
         cursor: pointer;
         transition: all 0.3s;
 
         &:hover {
-          background: #f0f0f0;
+          background: rgba(255, 255, 255, 0.06);
         }
 
         &:active {
@@ -221,12 +222,12 @@ const handleLogout = () => {
         .menu-label {
           flex: 1;
           font-size: 14px;
-          color: #333;
+          color: #f5f7ff;
           margin-left: 12px;
         }
 
         :deep(i:last-child) {
-          color: #999;
+          color: #9fb2d6;
         }
       }
     }

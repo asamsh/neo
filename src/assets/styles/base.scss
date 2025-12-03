@@ -4,22 +4,30 @@
 
 // 主题色
 :root {
-  --theme-color: #667eea;
-  --similar-color: #1976D2;
-  --active-color:#1976D2;
-  --dark-color: #036669;
-  --bg-color1: #0C0C16;
-  --bg-color2: #212121;
-  --bg-color3: #414141;
-  --bg-color4: #535353;
-  --card-color1: #404040;
-  --font-color1: #111111;
-  --font-color2: #111111;
-  --font-color3: #6c757d;
-  --font-color4: #787f85;
-  --border-color1: #d8dadd;
-  --bs-success: #00c9a7;
-  --bs-yellow: #F2B441;
+  --theme-color: #0ea5e9;
+  --similar-color: #22d3ee;
+  --active-color: #0ea5e9;
+  --dark-color: #050b18;
+  --bg-color1: #050915;
+  --bg-color2: #0b1021;
+  --bg-color3: #11182f;
+  --bg-color4: #1b2540;
+  --card-color1: rgba(255, 255, 255, 0.06);
+  --font-color1: #e7ecff;
+  --font-color2: #c1c9df;
+  --font-color3: #9eb2d3;
+  --font-color4: #7b8aab;
+  --border-color1: rgba(255, 255, 255, 0.08);
+  --bs-success: #10b981;
+  --bs-yellow: #f59e0b;
+  --neo-muted: #8ea2c9;
+  --neo-card-gradient: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(59, 130, 246, 0.12));
+  --neo-card-highlight: linear-gradient(120deg, rgba(249, 115, 22, 0.14), rgba(14, 165, 233, 0.14));
+  --neo-surface: rgba(255, 255, 255, 0.06);
+  --neo-surface-strong: rgba(255, 255, 255, 0.12);
+  --neo-line: rgba(255, 255, 255, 0.08);
+  --neo-glow: 0 18px 40px rgba(14, 165, 233, 0.18), 0 10px 30px rgba(0, 0, 0, 0.45);
+  --neo-shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
 /*---- 全局样式文件 ----*/
@@ -95,7 +103,7 @@ $margins: 30px;
 //输入框提示
 input::placeholder,
 textarea::placeholder {
-  color: #5e5e5e;
+  color: var(--neo-muted);
   font-weight: 400;
   font-size: 15px;
 }
@@ -185,7 +193,7 @@ textarea::placeholder {
 
   // PC端样式
   @media (min-width: 769px) {
-    padding-top: 40px;
+    padding: 60px 36px 48px;
     max-width: 1200px;
     margin: 0 auto;
   }
@@ -194,9 +202,26 @@ textarea::placeholder {
 // 统一章节标题样式
 .section-title {
   font-size: 18px;
-  font-weight: 600;
-  color: #333;
+  font-weight: 700;
+  color: var(--font-color1);
   margin-bottom: 16px;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding-left: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 4px;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #22d3ee, #f97316);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+  }
 
   @media (max-width: 768px) {
     font-size: 16px;
@@ -210,16 +235,32 @@ textarea::placeholder {
 .transactions-card,
 .overview-card,
 .profile-card {
-  background: #fff;
-  border-radius: 16px;
+  background: radial-gradient(120% 120% at 20% 20%, rgba(34, 211, 238, 0.08), transparent 45%),
+              radial-gradient(90% 120% at 80% 0%, rgba(249, 115, 22, 0.08), transparent 40%),
+              rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
   padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--neo-glow);
   width: 100%;
   box-sizing: border-box;
+  border: 1px solid var(--neo-line);
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+    opacity: 0.5;
+    pointer-events: none;
+  }
 
   @media (max-width: 768px) {
     padding: 24px 16px;
-    border-radius: 12px;
+    border-radius: 16px;
   }
 }
 
@@ -231,12 +272,13 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: var(--font-color1);
+    letter-spacing: 0.2px;
 
     @media (max-width: 768px) {
       font-size: 20px;
@@ -261,14 +303,14 @@ textarea::placeholder {
   .item-label,
   .overview-label {
     font-size: 14px;
-    color: #666;
+    color: var(--font-color3);
   }
 
   .item-value,
   .overview-value {
     font-size: 14px;
-    color: #333;
-    font-weight: 500;
+    color: var(--font-color1);
+    font-weight: 600;
   }
 }
 
@@ -281,24 +323,28 @@ textarea::placeholder {
 
   &.active,
   &.status-success {
-    background: #e6f7ff;
-    color: #1890ff;
+    background: rgba(34, 197, 94, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
   }
 
   &.blocked,
   &.status-rejected {
-    background: #fff1f0;
-    color: #ff4d4f;
+    background: rgba(248, 113, 113, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(252, 165, 165, 0.4);
   }
 
   &.closed {
-    background: #f5f5f5;
-    color: #999;
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.32);
   }
 
   &.status-processing {
-    background: #e6f7ff;
-    color: #1890ff;
+    background: rgba(34, 211, 238, 0.14);
+    color: #67e8f9;
+    border: 1px solid rgba(103, 232, 249, 0.32);
   }
 }
 
@@ -311,7 +357,7 @@ textarea::placeholder {
   .loading-text,
   .empty-text {
     font-size: 14px;
-    color: #999;
+    color: var(--neo-muted);
   }
 }
 

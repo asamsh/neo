@@ -3,71 +3,79 @@
     <TopNav v-if="isMobile" :title="'创建账户'" />
 
     <div class="register-container" :class="{ 'mobile': isMobile, 'pc': isPc }">
-      <div class="register-card">
-        <div class="register-header">
-          <h2 class="title">创建合作伙伴用户</h2>
-          <p class="subtitle">请填写以下信息完成注册</p>
+      <div class="register-shell page-card">
+        <div class="visual-panel">
+          <div class="badge">注册</div>
+          <h2>创建账户</h2>
+          <p>填写必要信息，完成合作伙伴账户的创建与激活。</p>
         </div>
 
-        <form @submit.prevent="handleSubmit" class="register-form">
-          <div class="form-row" :class="{ 'mobile-row': isMobile }">
-            <div class="form-group">
-              <label class="form-label">姓 <span class="required">*</span></label>
-              <input v-model="formData.firstName" type="text" class="form-input" placeholder="请输入您的姓" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">名 <span class="required">*</span></label>
-              <input v-model="formData.lastName" type="text" class="form-input" placeholder="请输入您的名" required />
-            </div>
+        <div class="register-card">
+          <div class="register-header">
+            <h2 class="title">创建合作伙伴用户</h2>
+            <p class="subtitle">请填写以下信息完成注册</p>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">邮箱 <span class="required">*</span></label>
-            <input v-model="formData.email" type="email" class="form-input" placeholder="请输入邮箱地址" required />
-          </div>
+          <form @submit.prevent="handleSubmit" class="register-form">
+            <div class="form-row" :class="{ 'mobile-row': isMobile }">
+              <div class="form-group">
+                <label class="form-label">姓 <span class="required">*</span></label>
+                <input v-model="formData.firstName" type="text" class="form-input" placeholder="请输入您的姓" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">名 <span class="required">*</span></label>
+                <input v-model="formData.lastName" type="text" class="form-input" placeholder="请输入您的名" required />
+              </div>
+            </div>
 
-          <div class="form-group">
-            <label class="form-label">手机号 <span class="required">*</span></label>
-            <div class="phone-input-group">
-              <div class="country-code-wrapper">
-                <CountryCode 
-                  v-model="formData.countryCode" 
-                  mode="select"
-                  placeholder="国家地区"
-                  :flag-size="24"
+            <div class="form-group">
+              <label class="form-label">邮箱 <span class="required">*</span></label>
+              <input v-model="formData.email" type="email" class="form-input" placeholder="请输入邮箱地址" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">手机号 <span class="required">*</span></label>
+              <div class="phone-input-group">
+                <div class="country-code-wrapper">
+                  <CountryCode 
+                    v-model="formData.countryCode" 
+                    mode="select"
+                    placeholder="国家地区"
+                    :flag-size="24"
+                  />
+                </div>
+                <div class="divider"></div>
+                <input 
+                  v-model="formData.phoneNumber" 
+                  type="tel" 
+                  class="form-input phone-input" 
+                  placeholder="请输入手机号" 
+                  required 
                 />
               </div>
-              <div class="divider"></div>
-              <input 
-                v-model="formData.phoneNumber" 
-                type="tel" 
-                class="form-input phone-input" 
-                placeholder="请输入手机号" 
-                required 
-              />
             </div>
-          </div>
 
-          <div class="form-group">
-            <label class="form-label">登录密码 <span class="required">*</span></label>
-            <input v-model="formData.password" type="password" class="form-input" placeholder="请输入密码（至少8位）" required
-              minlength="8" />
-          </div>
+            <div class="form-group">
+              <label class="form-label">登录密码 <span class="required">*</span></label>
+              <input v-model="formData.password" type="password" class="form-input" placeholder="请输入密码（至少8位）" required
+                minlength="8" />
+            </div>
 
-          <div class="form-group">
-            <label class="form-label">邀请码 <span class="required">*</span></label>
-            <input v-model="formData.invcode" type="text" class="form-input" placeholder="请输入邀请码/邮箱" required />
-          </div>
+            <div class="form-group">
+              <label class="form-label">邀请码 <span class="required">*</span></label>
+              <input v-model="formData.invcode" type="text" class="form-input" placeholder="请输入邀请码/邮箱" required />
+            </div>
 
-          <div class="form-actions">
-            <Mbutton :value="'注册'" :loading="loading" :disabled="loading" type="primary" @submit="handleSubmit" />
-          </div>
+            <div class="form-actions">
+              <Mbutton :value="'注册'" :loading="loading" :disabled="loading" type="primary" @submit="handleSubmit" />
+            </div>
 
-          <div class="form-footer">
-            <span>已有账户？</span>
-            <span class="link" @click="goToLogin">立即登录</span>
-          </div>
-        </form>
+            <div class="form-footer">
+              <span>已有账户？</span>
+              <span class="link" @click="goToLogin">立即登录</span>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -152,7 +160,6 @@ const handleSubmit = async () => {
 <style lang="scss" scoped>
 .user-register {
   min-height: 100vh;
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .register-container {
@@ -171,15 +178,57 @@ const handleSubmit = async () => {
   }
 }
 
-.register-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
+.register-shell {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
   width: 100%;
-  margin: 0 auto;
-  box-sizing: border-box;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.visual-panel {
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(4, 7, 16, 0.9)),
+              linear-gradient(120deg, rgba(249, 115, 22, 0.22), rgba(14, 165, 233, 0.05));
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d7deef;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  h2 {
+    margin-top: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #f5f7ff;
+  }
+
+  p {
+    margin-top: 8px;
+    color: #d7deef;
+    line-height: 1.6;
+  }
+}
+
+.register-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 
   .mobile & {
     padding: 24px 16px;
@@ -189,12 +238,12 @@ const handleSubmit = async () => {
 
 .register-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
     margin-bottom: 8px;
 
     .mobile & {
@@ -204,7 +253,7 @@ const handleSubmit = async () => {
 
   .subtitle {
     font-size: 14px;
-    color: #666;
+    color: #9fb2d6;
 
     .mobile & {
       font-size: 12px;
@@ -216,24 +265,20 @@ const handleSubmit = async () => {
   .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
 
     &.mobile-row {
       grid-template-columns: 1fr;
     }
-    
-    // PC 模式下添加间距
-    .pc & {
-      gap: 16px;
-    }
   }
 
   .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 
     .form-label {
       display: block;
       font-size: 14px;
-      color: #333;
+      color: #d7deef;
       margin-bottom: 8px;
       font-weight: 500;
 
@@ -246,24 +291,25 @@ const handleSubmit = async () => {
       width: 100%;
       height: 48px;
       padding: 0 16px;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
       font-size: 14px;
       transition: all 0.3s;
       box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.02);
+      color: #f5f7ff;
 
       &:focus {
         outline: none;
-        border-color: #1890ff;
-        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+        border-color: rgba(34, 211, 238, 0.65);
+        box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15);
       }
 
       &::placeholder {
-        color: #999;
+        color: #9fb2d6;
       }
     }
 
-    // CountryCode 组件样式（集中定义）
     :deep(.country-code) {
       width: 100%;
 
@@ -274,10 +320,10 @@ const handleSubmit = async () => {
           width: 100%;
           height: 48px;
           padding: 0 16px;
-          border: 1px solid #e0e0e0;
-          border-radius: 8px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 12px;
           font-size: 14px;
-          background: #fff;
+          background: rgba(255, 255, 255, 0.02);
           transition: all 0.3s;
           box-sizing: border-box;
           display: flex;
@@ -285,16 +331,16 @@ const handleSubmit = async () => {
           justify-content: space-between;
 
           &:hover {
-            border-color: #1890ff;
+            border-color: rgba(34, 211, 238, 0.65);
           }
 
           .code {
-            color: #333;
+            color: #f5f7ff;
             font-size: 14px;
             flex: 1;
 
             &.placeholder {
-              color: #999;
+              color: #9fb2d6;
             }
           }
 
@@ -318,7 +364,7 @@ const handleSubmit = async () => {
 
             .country-name-text {
               font-size: 14px;
-              color: #333;
+              color: #d7deef;
               flex: 1;
               white-space: nowrap;
               overflow: hidden;
@@ -327,7 +373,7 @@ const handleSubmit = async () => {
 
             .country-code-text {
               font-size: 14px;
-              color: #666;
+              color: #d7deef;
               font-weight: 500;
               flex-shrink: 0;
             }
@@ -336,53 +382,50 @@ const handleSubmit = async () => {
       }
     }
 
-    // 手机号输入组（国家代码 + 手机号）
     .phone-input-group {
       display: flex;
       align-items: stretch;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
       overflow: hidden;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.02);
       transition: all 0.3s;
 
       &:hover {
-        border-color: #1890ff;
+        border-color: rgba(34, 211, 238, 0.65);
       }
 
       &:focus-within {
-        border-color: #1890ff;
-        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+        border-color: rgba(34, 211, 238, 0.65);
+        box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15);
       }
 
-      // 在 phone-input-group 中，CountryCode 使用固定宽度
       :deep(.country-code) {
         flex-shrink: 0;
-        width: 100px; // PC 模式下固定宽度（只显示图标和编码，更窄）
+        width: 100px;
 
         .country-code-selector {
           .selector-trigger {
-            padding: 0 12px; // 在组合模式下使用较小的 padding
-            border: none; // 移除内部边框
-            border-radius: 0; // 移除圆角
-            box-shadow: none; // 移除阴影
-            justify-content: center; // 居中对齐
+            padding: 0 12px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            justify-content: center;
 
             &:hover {
-              border-color: transparent; // 悬停时不显示边框
-              background: #f5f5f5; // 悬停时改变背景色
+              border-color: transparent;
+              background: rgba(255, 255, 255, 0.06);
             }
 
             .selected-country-info {
               gap: 6px;
-              justify-content: center; // 居中对齐
+              justify-content: center;
 
               .country-flag-img {
                 width: 20px;
                 height: 20px;
               }
 
-              // 隐藏国家名称
               .country-name-text {
                 display: none;
               }
@@ -396,66 +439,64 @@ const handleSubmit = async () => {
         }
       }
 
-      // 国家代码包装器
       .country-code-wrapper {
         flex-shrink: 0;
-        width: 100px; // PC 模式下固定宽度（只显示图标和编码）
+        width: 100px;
 
         .mobile & {
-          width: 80px; // 移动端稍窄一些
+          width: 80px;
         }
       }
 
-      // 分割线
       .divider {
         width: 1px;
-        background: #e0e0e0;
+        background: rgba(255, 255, 255, 0.08);
         flex-shrink: 0;
       }
 
-      // 手机号输入框
       .phone-input {
         flex: 1;
         min-width: 0;
-        border: none; // 移除边框
-        border-radius: 0; // 移除圆角
-        padding: 0 16px; // 保持内边距
+        border: none;
+        border-radius: 0;
+        padding: 0 16px;
+        background: transparent;
+        color: #f5f7ff;
 
         &:focus {
           outline: none;
-          box-shadow: none; // 移除焦点阴影
+          box-shadow: none;
         }
       }
 
-      // 移动端样式
       .mobile & {
         :deep(.country-code) {
-          width: 80px; // 移动端稍窄一些
+          width: 80px;
         }
       }
     }
   }
 
   .form-actions {
-    margin-top: 32px;
-    margin-bottom: 24px;
+    margin-top: 20px;
+    margin-bottom: 16px;
 
     :deep(.mbutton) {
       width: 100%;
       height: 48px;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
     }
   }
 
   .form-footer {
     text-align: center;
     font-size: 14px;
-    color: #666;
+    color: #9fb2d6;
 
     .link {
-      color: #1890ff;
+      color: #22d3ee;
       text-decoration: none;
       margin-left: 4px;
 
@@ -466,12 +507,9 @@ const handleSubmit = async () => {
   }
 }
 
-@media (min-width: 1024px) {
-  .register-container {
-    .register-card {
-      max-width: 600px;
-      padding: 48px;
-    }
+@media (max-width: 1024px) {
+  .register-shell {
+    grid-template-columns: 1fr;
   }
 }
 </style>

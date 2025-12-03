@@ -83,15 +83,15 @@ const handleTabClick = (path: string) => {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 56px;
-  background: #fff;
-  border-top: 1px solid #e5e5e5;
+  height: 64px;
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.92), rgba(6, 9, 18, 0.96));
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   justify-content: space-around;
   align-items: center;
   z-index: 1000;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-  padding-bottom: env(safe-area-inset-bottom); // 适配 iPhone X 等底部安全区域
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  padding-bottom: env(safe-area-inset-bottom);
 
   .tab-item {
     flex: 1;
@@ -101,28 +101,40 @@ const handleTabClick = (path: string) => {
     justify-content: center;
     cursor: pointer;
     transition: all 0.3s;
-    padding: 4px 0;
+    padding: 6px 0;
+    position: relative;
 
     .tab-label {
       font-size: 12px;
-      margin-top: 4px;
-      color: #666;
+      margin-top: 6px;
+      color: #cfd6ea;
       transition: color 0.3s;
     }
 
     :deep(i) {
-      color: #666;
+      color: #cfd6ea;
       transition: color 0.3s;
     }
 
     &.active {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 4px 12px auto 12px;
+        height: 6px;
+        background: linear-gradient(90deg, #22d3ee, #f97316);
+        border-radius: 999px;
+        opacity: 0.6;
+        filter: blur(10px);
+      }
+
       .tab-label {
-        color: #1890ff;
-        font-weight: 500;
+        color: #22d3ee;
+        font-weight: 600;
       }
 
       :deep(i) {
-        color: #1890ff;
+        color: #22d3ee;
       }
     }
 

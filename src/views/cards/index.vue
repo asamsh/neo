@@ -4,7 +4,11 @@
 
     <div class="page-content-container" :class="{ 'mobile': isMobile, 'pc': isPc }">
       <div class="cards-header">
-        <h2 class="title">我的卡片</h2>
+        <div class="header-text">
+          <div class="eyebrow">CARD STACK</div>
+          <h2 class="title">我的卡片</h2>
+          <p class="subtitle">虚拟/实体卡在这里集结，随时查看状态、余额与交易。</p>
+        </div>
         <Mbutton :value="'订购虚拟卡'" type="primary" size="small" @submit="goToOrderVirtual" />
       </div>
 
@@ -100,7 +104,6 @@ const goToOrderVirtual = () => {
 <style lang="scss" scoped>
 .cards-page {
   min-height: calc(100vh - 105px);
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 // 使用全局样式 .page-content-container，无需重复定义
@@ -111,14 +114,32 @@ const goToOrderVirtual = () => {
   align-items: center;
   margin-bottom: 24px;
 
+  .header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    color: #9fb2d6;
+  }
+
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 800;
+    color: #f5f7ff;
 
     .mobile & {
       font-size: 20px;
     }
+  }
+
+  .subtitle {
+    color: #9fb2d6;
+    font-size: 13px;
+    max-width: 520px;
   }
 }
 
@@ -152,62 +173,77 @@ const goToOrderVirtual = () => {
 }
 
 .card-item {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 16px;
-  padding: 24px;
-  color: #fff;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 42, 0.8)),
+              linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(14, 165, 233, 0.05));
+  border-radius: 18px;
+  padding: 20px;
+  color: #f5f7ff;
   cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.35s;
+  box-shadow: 0 20px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 26px 40px rgba(0, 0, 0, 0.45);
   }
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
 
     .card-type {
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0.9;
+      letter-spacing: 0.4px;
+      color: #d7deef;
     }
 
     .card-status {
       padding: 4px 12px;
       border-radius: 12px;
       font-size: 12px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-transform: uppercase;
 
       &.active {
-        background: rgba(76, 175, 80, 0.8);
+        background: rgba(52, 211, 153, 0.2);
+        color: #34d399;
+        border-color: rgba(52, 211, 153, 0.4);
       }
 
       &.blocked {
-        background: rgba(244, 67, 54, 0.8);
+        background: rgba(248, 113, 113, 0.22);
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.4);
       }
 
       &.closed {
-        background: rgba(158, 158, 158, 0.8);
+        background: rgba(148, 163, 184, 0.24);
+        color: #cbd5e1;
+        border-color: rgba(148, 163, 184, 0.4);
       }
     }
   }
 
   .card-body {
     .card-pan {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       letter-spacing: 2px;
-      margin-bottom: 16px;
-      font-family: 'Courier New', monospace;
+      margin-bottom: 12px;
+      font-family: 'Futura', 'Courier New', monospace;
     }
 
     .card-info {
       font-size: 12px;
-      opacity: 0.8;
+      opacity: 0.85;
+      color: #cfd6ea;
     }
   }
 }

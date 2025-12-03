@@ -146,25 +146,15 @@ export default {
 <style lang="scss" >
 @use '@/assets/styles/base.scss' as *;
 
-@keyframes rotate360 {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
 .mbutton {
   box-sizing: border-box;
-  padding: 0 40px;
-  border: 1px solid var(--similar-color);
-  // box-shadow: 0px 5px 9px 0px rgba(35, 97, 254, 0.4);
-  @extend %landscape-gradient;
-  border-radius: 40px;
-  font-size: 12px;
-  color: #fff;
+  padding: 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.85), rgba(34, 211, 238, 0.9));
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.25), 0 10px 25px rgba(0, 0, 0, 0.45);
+  border-radius: 16px;
+  font-size: 14px;
+  color: #f8fbff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,17 +165,15 @@ export default {
   cursor: pointer;
   transition: all 0.3s ease;
   
-  // 悬浮样式
   &:hover:not(&__disabled):not(&__loading) {
-    transform: translateY(-2px);
-    box-shadow: 0px 8px 16px 0px rgba(35, 97, 254, 0.3);
-    opacity: 0.9;
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(34, 211, 238, 0.35), 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0.97;
   }
   
-  // 点击样式（基础）
   &:active:not(&__disabled):not(&__loading) {
-    transform: translateY(0px);
-    box-shadow: 0px 4px 8px 0px rgba(35, 97, 254, 0.2);
+    transform: translateY(0px) scale(0.99);
+    box-shadow: 0 12px 24px rgba(34, 211, 238, 0.2);
   }
   
   // 波纹动效（默认）- 通过 JS 创建的 ripple 元素实现，无需额外 CSS
@@ -221,22 +209,30 @@ export default {
     }
   }
 
+  &__primary,
   &__default {
-    @extend %landscape-gradient;
-    color: #fff;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(34, 211, 238, 0.9));
+    color: #f8fbff;
   }
 
   &__hollow {
-    border: 1px solid var(--similar-color);
-    background: unset;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
     white-space: nowrap;
-    color:  var(--similar-color);
+    color:  var(--font-color1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  &__danger {
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.95), rgba(239, 68, 68, 0.9));
+    border-color: rgba(248, 113, 113, 0.45);
+    box-shadow: 0 12px 30px rgba(248, 113, 113, 0.25), 0 10px 25px rgba(0, 0, 0, 0.45);
   }
 
   &__small {
     height: 36px;
     padding: 0 16px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   &__middel {
@@ -290,6 +286,11 @@ export default {
     transform: scale(4);
     opacity: 0;
   }
+}
+
+@keyframes rotate360 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 @keyframes bounce-effect {

@@ -61,7 +61,6 @@ const handleOrder = async () => {
 <style lang="scss" scoped>
 .order-virtual-page {
   min-height: calc(100vh - 105px);
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .order-container {
@@ -79,10 +78,11 @@ const handleOrder = async () => {
 }
 
 .order-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 
   .mobile & {
     padding: 24px 16px;
@@ -95,8 +95,8 @@ const handleOrder = async () => {
 
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 700;
+    color: #f5f7ff;
 
     .mobile & {
       font-size: 20px;
@@ -106,15 +106,15 @@ const handleOrder = async () => {
 
 .order-content {
   .info-tip {
-    background: #e6f7ff;
-    border: 1px solid #91d5ff;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.4);
     border-radius: 8px;
     padding: 16px;
     margin-bottom: 32px;
 
     p {
       font-size: 14px;
-      color: #1890ff;
+      color: #d7deef;
       line-height: 1.6;
       margin: 0;
     }

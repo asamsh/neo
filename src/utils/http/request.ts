@@ -6,6 +6,7 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
 import { useAppStore, useUserStore } from '@/store'
 import { aesEncrypt } from '@/utils/crypto'
+import { mockRequest } from './mock'
 
 // 扩展请求配置
 interface RequestConfig extends AxiosRequestConfig {
@@ -153,18 +154,26 @@ export default service
 
 // 便捷方法导出 - 直接返回 ApiResponse，不包装在 AxiosResponse 中
 export const get = <T = any>(url: string, config?: RequestConfig): Promise<ApiResponse<T>> => {
+  const mock = mockRequest<T>(url, config?.params)
+  if (mock) return mock
   return service.get<ApiResponse<T>>(url, config).then(res => res.data)
 }
 
 export const post = <T = any>(url: string, data?: any, config?: RequestConfig): Promise<ApiResponse<T>> => {
+  const mock = mockRequest<T>(url, data)
+  if (mock) return mock
   return service.post<ApiResponse<T>>(url, data, config).then(res => res.data)
 }
 
 export const put = <T = any>(url: string, data?: any, config?: RequestConfig): Promise<ApiResponse<T>> => {
+  const mock = mockRequest<T>(url, data)
+  if (mock) return mock
   return service.put<ApiResponse<T>>(url, data, config).then(res => res.data)
 }
 
 export const del = <T = any>(url: string, config?: RequestConfig): Promise<ApiResponse<T>> => {
+  const mock = mockRequest<T>(url, config)
+  if (mock) return mock
   return service.delete<ApiResponse<T>>(url, config).then(res => res.data)
 }
 

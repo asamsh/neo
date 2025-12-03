@@ -358,7 +358,7 @@ onBeforeUnmount(() => {
 .transaction-modal-container {
   width: 100%;
   max-width: 100%;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 20px 20px 0 0;
   display: flex;
   flex-direction: column;
@@ -384,13 +384,13 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     padding: 20px 16px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
 
     .transaction-modal-title {
       font-size: 18px;
       font-weight: 600;
-      color: #333;
+      color: #f5f7ff;
       margin: 0;
     }
 
@@ -399,14 +399,14 @@ onBeforeUnmount(() => {
       border: none;
       padding: 4px;
       cursor: pointer;
-      color: #666;
+      color: #9fb2d6;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: color 0.3s;
 
       &:hover {
-        color: #333;
+        color: #f5f7ff;
       }
     }
   }
@@ -420,7 +420,7 @@ onBeforeUnmount(() => {
     min-height: 0;
 
     .filter-section {
-      background: #fafafa;
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 16px;
@@ -441,7 +441,7 @@ onBeforeUnmount(() => {
         .filter-label {
           display: block;
           font-size: 12px;
-          color: #666;
+          color: #9fb2d6;
           margin-bottom: 6px;
         }
 
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
           width: 100%;
           height: 36px;
           padding: 0 12px;
-          border: 1px solid #e0e0e0;
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 6px;
           font-size: 14px;
           box-sizing: border-box;
@@ -480,7 +480,7 @@ onBeforeUnmount(() => {
       .loading-text,
       .error-text {
         font-size: 14px;
-        color: #999;
+        color: #9fb2d6;
       }
 
       .error-text {
@@ -503,10 +503,10 @@ onBeforeUnmount(() => {
         flex: 1;
 
         .transaction-card {
-          background: #fafafa;
+          background: rgba(255, 255, 255, 0.03);
           border-radius: 8px;
           padding: 12px;
-          border: 1px solid #f0f0f0;
+          border: 1px solid rgba(255, 255, 255, 0.08);
 
           .card-header {
             display: flex;
@@ -517,7 +517,7 @@ onBeforeUnmount(() => {
             .transaction-id {
               font-size: 13px;
               font-weight: 500;
-              color: #333;
+              color: #f5f7ff;
             }
 
             .transaction-status {
@@ -550,11 +550,11 @@ onBeforeUnmount(() => {
               font-size: 13px;
 
               .item-label {
-                color: #666;
+                color: #9fb2d6;
               }
 
               .item-value {
-                color: #333;
+                color: #f5f7ff;
                 font-weight: 500;
               }
             }
@@ -574,7 +574,7 @@ onBeforeUnmount(() => {
           border-collapse: collapse;
 
           thead {
-            background: #fafafa;
+            background: rgba(255, 255, 255, 0.03);
             position: sticky;
             top: 0;
             z-index: 1;
@@ -584,23 +584,23 @@ onBeforeUnmount(() => {
               text-align: left;
               font-size: 13px;
               font-weight: 600;
-              color: #333;
+              color: #f5f7ff;
               border-bottom: 2px solid #f0f0f0;
             }
           }
 
           tbody {
             tr {
-              border-bottom: 1px solid #f0f0f0;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
               &:hover {
-                background: #fafafa;
+                background: rgba(255, 255, 255, 0.03);
               }
 
               td {
                 padding: 10px 12px;
                 font-size: 13px;
-                color: #666;
+                color: #9fb2d6;
 
                 .status-badge {
                   padding: 3px 10px;

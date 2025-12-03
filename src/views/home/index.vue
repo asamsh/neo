@@ -3,48 +3,75 @@
     <TopNav v-if="isMobile" :title="'首页'" :showLogo="true" :backShow="false" />
     
     <div class="page-content-container" :class="{ 'mobile': isMobile, 'pc': isPc }">
-      <div class="welcome-card">
-        <h2 class="welcome-title">欢迎回来</h2>
-        <p class="welcome-subtitle" v-if="userInfo?.accountName">
-          {{ userInfo.accountName }}
-        </p>
-      </div>
+      <section class="hero-card page-card">
+        <div class="hero-header">
+          <div class="eyebrow">账户概览</div>
+          <h2 class="welcome-title">欢迎回来，{{ userInfo?.accountName || '用户' }}</h2>
+          <p class="welcome-subtitle">查看账户号码、币种与状态的最新摘要。</p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <span class="label">账户号</span>
+            <span class="value">{{ userInfo?.accountNumber || '--' }}</span>
+          </div>
+          <div class="meta-pill">
+            <span class="label">币种</span>
+            <span class="value">{{ userInfo?.currency || 'USD' }}</span>
+          </div>
+          <div class="meta-pill status" :class="getStatusClass(userInfo?.state)">
+            <span class="label">状态</span>
+            <span class="value">{{ userInfo?.state || '待激活' }}</span>
+          </div>
+        </div>
+      </section>
 
       <!-- 快捷功能 -->
-      <div class="quick-actions">
-        <div class="section-title">快捷功能</div>
+      <section class="panel quick-actions page-card">
+        <div class="section-title">快速动作为你预置</div>
         <div class="actions-grid">
           <div class="action-item" @click="goToAccount">
             <div class="action-icon account">
               <Micon type="iconzhanghu" :size="32" />
             </div>
-            <span class="action-label">账户信息</span>
+            <div>
+              <div class="action-label">账户信息</div>
+              <div class="action-desc">身份、IBAN、别名一次掌握</div>
+            </div>
           </div>
           <div class="action-item" @click="goToAccountBalance">
             <div class="action-icon balance">
               <Micon type="iconyue" :size="32" />
             </div>
-            <span class="action-label">账户余额</span>
+            <div>
+              <div class="action-label">账户余额</div>
+              <div class="action-desc">可用余额与状态实时刷新</div>
+            </div>
           </div>
           <div class="action-item" @click="goToCards">
             <div class="action-icon cards">
               <Micon type="iconkapian1" :size="32" />
             </div>
-            <span class="action-label">我的卡片</span>
+            <div>
+              <div class="action-label">我的卡片</div>
+              <div class="action-desc">管理实体/虚拟卡与充值</div>
+            </div>
           </div>
           <div class="action-item" @click="goToTransactions">
             <div class="action-icon transactions">
               <Micon type="iconjiaoyi" :size="32" />
             </div>
-            <span class="action-label">交易记录</span>
+            <div>
+              <div class="action-label">交易记录</div>
+              <div class="action-desc">资金流向一目了然</div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- 账户概览 -->
-      <div class="account-overview" v-if="userInfo">
+      <section class="panel account-overview page-card" v-if="userInfo">
         <div class="section-title">账户概览</div>
-        <div class="overview-card">
+        <div class="overview-grid">
           <div class="overview-item">
             <span class="overview-label">账户号码</span>
             <span class="overview-value">{{ userInfo.accountNumber || '-' }}</span>
@@ -57,14 +84,14 @@
             <span class="overview-label">UID</span>
             <span class="overview-value">{{ userInfo.uid || '-' }}</span>
           </div>
-          <!-- <div class="overview-item">
+          <div class="overview-item">
             <span class="overview-label">账户状态</span>
             <span class="overview-value status" :class="getStatusClass(userInfo.state)">
               {{ userInfo.state || '-' }}
             </span>
-          </div> -->
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>
@@ -126,114 +153,227 @@ const goToTransactions = () => {
   min-height: 100vh;
 }
 
-// 使用全局样式 .page-content-container，无需重复定义
+.page-card {
+  position: relative;
+}
 
-.welcome-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 16px;
-  padding: 32px;
-  margin-bottom: 24px;
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+.hero-card {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(4, 7, 16, 0.6)),
+              linear-gradient(120deg, rgba(249, 115, 22, 0.24), rgba(14, 165, 233, 0));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
 
-  .mobile & {
-    padding: 24px;
-    border-radius: 12px;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(80% 80% at 80% 20%, rgba(255, 255, 255, 0.08), transparent 40%);
+    opacity: 0.8;
+  }
+}
+
+.hero-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cfd6ea;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    width: fit-content;
   }
 
   .welcome-title {
     font-size: 28px;
-    font-weight: 600;
-    margin: 0 0 8px 0;
-
-    .mobile & {
-      font-size: 24px;
-    }
+    font-weight: 800;
+    color: #f8fbff;
+    letter-spacing: 0.3px;
+    margin: 0;
+    line-height: 1.3;
   }
 
   .welcome-subtitle {
-    font-size: 16px;
-    opacity: 0.9;
-    margin: 0;
-
-    .mobile & {
-      font-size: 14px;
-    }
+    color: #d7deef;
+    font-size: 15px;
+    max-width: 720px;
   }
 }
 
-// 使用全局样式 .section-title，无需重复定义
+.hero-meta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.meta-pill {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label {
+    color: #a9b8d8;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+  }
+
+  .value {
+    color: #f5f7ff;
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  &.status {
+    border-color: rgba(34, 211, 238, 0.4);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(255, 255, 255, 0.03));
+  }
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+}
 
 .quick-actions {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 
   .actions-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
 
-    .pc & {
-      grid-template-columns: repeat(4, 1fr);
+  .action-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 35%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
-    .action-item {
-      background: #fff;
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.35);
+      
+      &:before {
+        opacity: 1;
+      }
+    }
+
+    &:active {
+      opacity: 0.85;
+    }
+  }
+
+  .action-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+    box-shadow: 0 12px 26px rgba(34, 211, 238, 0.25);
+    position: relative;
+    z-index: 1;
+
+    :deep(i) {
+      color: #f8fbff;
+    }
+
+    &.balance { background: linear-gradient(135deg, #f97316, #fb923c); box-shadow: 0 12px 26px rgba(249, 115, 22, 0.25); }
+    &.cards { background: linear-gradient(135deg, #8b5cf6, #22d3ee); box-shadow: 0 12px 26px rgba(139, 92, 246, 0.25); }
+    &.transactions { background: linear-gradient(135deg, #10b981, #22c55e); box-shadow: 0 12px 26px rgba(16, 185, 129, 0.25); }
+  }
+
+  .action-label {
+    font-size: 15px;
+    color: #f5f7ff;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .action-desc {
+    color: #9fb2d6;
+    font-size: 13px;
+  }
+}
+
+.account-overview {
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .overview-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .overview-label {
+      color: #9fb2d6;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .overview-value {
+      color: #f8fbff;
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .status {
+      padding: 4px 10px;
       border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-
-      &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-
-      &:active {
-        opacity: 0.7;
-      }
-
-      .action-icon {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 12px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-
-        :deep(i) {
-          color: #fff;
-        }
-
-        &.account {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        &.balance {
-          background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        &.cards {
-          background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        &.transactions {
-          background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-      }
-
-      .action-label {
-        font-size: 14px;
-        color: #333;
-        font-weight: 500;
-      }
+      width: fit-content;
     }
   }
 }
 
-// 使用全局样式 .overview-card, .overview-item, .status，无需重复定义
+@media (max-width: 768px) {
+  .hero-header .welcome-title { font-size: 24px; }
+  .hero-meta { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
 </style>
 

@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
 .balance-modal-container {
   width: 100%;
   max-width: 100%;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 20px 20px 0 0;
   display: flex;
   flex-direction: column;
@@ -200,13 +200,13 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     padding: 20px 16px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
 
     .balance-modal-title {
       font-size: 18px;
       font-weight: 600;
-      color: #333;
+      color: #f5f7ff;
       margin: 0;
     }
 
@@ -215,14 +215,14 @@ onBeforeUnmount(() => {
       border: none;
       padding: 4px;
       cursor: pointer;
-      color: #666;
+      color: #9fb2d6;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: color 0.3s;
 
       &:hover {
-        color: #333;
+        color: #f5f7ff;
       }
     }
   }
@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
       .loading-text,
       .error-text {
         font-size: 14px;
-        color: #999;
+        color: #9fb2d6;
       }
 
       .error-text {
@@ -260,21 +260,21 @@ onBeforeUnmount(() => {
 
           .amount-label {
             font-size: 14px;
-            color: #666;
+            color: #9fb2d6;
             margin-bottom: 12px;
           }
 
           .amount-value {
             font-size: 36px;
             font-weight: 600;
-            color: #333;
+            color: #f5f7ff;
             margin-bottom: 8px;
             line-height: 1.2;
           }
 
           .amount-currency {
             font-size: 16px;
-            color: #999;
+            color: #9fb2d6;
           }
         }
 
@@ -284,21 +284,21 @@ onBeforeUnmount(() => {
           gap: 16px;
 
           .detail-card {
-            background: #fafafa;
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 8px;
             padding: 16px;
             text-align: center;
 
             .detail-label {
               font-size: 12px;
-              color: #666;
+              color: #9fb2d6;
               margin-bottom: 8px;
             }
 
             .detail-value {
               font-size: 18px;
               font-weight: 600;
-              color: #333;
+              color: #f5f7ff;
               word-break: break-word;
 
               &.status {

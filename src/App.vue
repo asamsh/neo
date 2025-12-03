@@ -101,7 +101,10 @@ onUnmounted(() => {
 #app {
     width: 100%;
     min-height: 100vh;
-    background: #141414;
+    background: radial-gradient(140% 120% at 50% 0%, rgba(34, 211, 238, 0.08), rgba(14, 165, 233, 0)) ,
+                radial-gradient(120% 140% at 80% 20%, rgba(249, 115, 22, 0.08), rgba(15, 23, 42, 0.6)),
+                linear-gradient(180deg, rgba(4, 7, 16, 0.9), rgba(4, 7, 16, 0.95));
+    color: var(--font-color1);
 }
 
 // 注意：已移除未使用的 .wraps 样式（代码中未找到使用）

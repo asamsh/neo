@@ -292,8 +292,10 @@ watch(() => route.path, () => {
 .sidebar {
   width: 240px;
   height: 100vh;
-  background: #fff;
-  border-right: 1px solid #e5e5e5;
+  background: radial-gradient(120% 120% at 20% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+              linear-gradient(180deg, rgba(10, 14, 28, 0.9), rgba(7, 10, 20, 0.94));
+  backdrop-filter: blur(14px);
+  border-right: 1px solid var(--neo-line);
   display: flex;
   flex-direction: column;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -302,6 +304,7 @@ watch(() => route.path, () => {
   top: 0;
   z-index: 100;
   overflow: hidden;
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
 
   &.collapsed {
     width: 64px;
@@ -355,12 +358,12 @@ watch(() => route.path, () => {
   }
 
   .sidebar-header {
-    height: 64px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 16px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     position: relative;
 
     .logo {
@@ -370,8 +373,8 @@ watch(() => route.path, () => {
       align-items: center;
       
       img {
-        width: 48px;
-        height: 48px;
+        width: 42px;
+        height: 42px;
         object-fit: contain;
         flex-shrink: 0;
         transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -381,12 +384,13 @@ watch(() => route.path, () => {
       
       .logo-text {
         font-size: 18px;
-        font-weight: 600;
-        color: #1890ff;
+        font-weight: 700;
+        color: #e7ecff;
         white-space: nowrap;
         margin-left: 12px;
         opacity: 1;
         width: auto;
+        letter-spacing: 0.2px;
         transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                     width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                     margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -410,14 +414,16 @@ watch(() => route.path, () => {
       cursor: pointer;
       padding: 8px;
       border-radius: 4px;
-      transition: background 0.3s;
+      transition: background 0.3s, transform 0.2s;
+      background: rgba(255, 255, 255, 0.04);
 
       &:hover {
-        background: #f5f5f5;
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateX(2px);
       }
 
       :deep(i) {
-        color: #666;
+        color: #e7ecff;
       }
     }
   }
@@ -429,7 +435,7 @@ watch(() => route.path, () => {
     padding: 16px 0;
     // 优化滚动条样式，使其更细且延迟显示
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
     
     // 延迟显示滚动条，避免展开瞬间出现
     &::-webkit-scrollbar {
@@ -447,12 +453,12 @@ watch(() => route.path, () => {
     }
     
     &::-webkit-scrollbar-thumb {
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 3px;
       transition: background 0.2s ease;
       
       &:hover {
-        background: rgba(0, 0, 0, 0.3);
+        background: rgba(255, 255, 255, 0.2);
       }
     }
 
@@ -462,7 +468,7 @@ watch(() => route.path, () => {
     .menu-group-title {
       padding: 0 16px 8px;
       font-size: 12px;
-      color: #999;
+      color: var(--neo-muted);
       font-weight: 500;
       text-transform: uppercase;
       white-space: nowrap;
@@ -487,7 +493,8 @@ watch(() => route.path, () => {
           flex-shrink: 0;
 
           :deep(i) {
-            color: #666;
+            color: #c9d4ef;
+            text-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
           }
         }
 
@@ -495,7 +502,7 @@ watch(() => route.path, () => {
           margin-left: 12px;
           flex: 1;
           font-size: 14px;
-          color: #333;
+          color: #e7ecff;
           white-space: nowrap;
           overflow: hidden;
           opacity: 1;
@@ -522,22 +529,23 @@ watch(() => route.path, () => {
         }
 
         &:hover {
-          background: #f5f5f5;
+          background: rgba(255, 255, 255, 0.06);
+          box-shadow: inset 2px 0 0 #22d3ee;
         }
 
         &.active {
-          background: #e6f7ff;
-          border-right: 3px solid #1890ff;
+          background: linear-gradient(90deg, rgba(14, 165, 233, 0.24), rgba(14, 165, 233, 0));
+          border-right: 3px solid #22d3ee;
 
           .menu-icon :deep(i),
           .menu-label {
-            color: #1890ff;
+            color: #22d3ee;
           }
         }
       }
 
       .submenu {
-        background: #fafafa;
+        background: rgba(255, 255, 255, 0.03);
         padding: 8px 0;
         transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
                     visibility 0.25s cubic-bezier(0.4, 0, 0.2, 1),
@@ -551,22 +559,22 @@ watch(() => route.path, () => {
 
           .submenu-label {
             font-size: 13px;
-            color: #666;
+            color: #c9d4ef;
           }
 
           &:hover {
-            background: #f0f0f0;
+            background: rgba(255, 255, 255, 0.05);
 
             .submenu-label {
-              color: #1890ff;
+              color: #22d3ee;
             }
           }
 
           &.active {
-            background: #e6f7ff;
+            background: rgba(34, 211, 238, 0.14);
 
             .submenu-label {
-              color: #1890ff;
+              color: #22d3ee;
               font-weight: 500;
             }
           }

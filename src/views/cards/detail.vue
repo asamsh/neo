@@ -9,54 +9,69 @@
 
       <div v-else-if="cardData" class="detail-card">
         <div class="card-header">
-          <h2 class="title">卡片详情</h2>
+          <div>
+            <div class="eyebrow">CARD DETAIL</div>
+            <h2 class="title">卡片详情</h2>
+            <p class="subtitle">核心信息与实时状态，一屏尽览。</p>
+          </div>
           <Mbutton :value="'刷新'" :loading="loading" type="hollow" size="small" @submit="loadCardDetail" />
         </div>
 
         <div class="card-content">
-          <div class="info-section">
-            <div class="info-item">
-              <span class="label">卡片ID：</span>
-              <span class="value">{{ cardData.uuid || '-' }}</span>
-            </div>
-            <div class="info-item">
-              <span class="label">卡片类型：</span>
-              <span class="value">{{ cardData.type || '-' }}</span>
-            </div>
-            <div class="info-item">
-              <span class="label">卡片状态：</span>
-              <span class="value status" :class="getStatusClass(cardData.status)">
+          <div class="card-preview">
+            <div class="card-top">
+              <span class="tag">{{ cardData.type || 'Virtual' }}</span>
+              <span class="status-pill" :class="getStatusClass(cardData.status)">
                 {{ getStatusText(cardData.status) }}
               </span>
             </div>
-            <div class="info-item" v-if="cardData.pan">
-              <span class="label">卡号：</span>
-              <p class="flex">
-                <span class="value">{{ cardData.pan }}</span>
-                <Mcopy class="ml-4" :value="cardData.pan" :show-icon="false" />
-              </p>
-            </div>
-            <div class="info-item" v-if="cardData.pan">
-              <span class="label">CVC2:
-              </span>
-              <p class="flex">
-                <span class="value">{{ cardData.cvc2 }}</span>
-              </p>
-            </div>
-            <div class="info-item" v-if="cardData.expiryDate">
-              <span class="label">有效期：</span>
-              <span class="value">{{ cardData.expiryDate }}</span>
-            </div>
-            <div class="info-item" v-if="cardData.created_at">
-              <span class="label">创建时间：</span>
-              <span class="value">{{ cardData.created_at }}</span>
+            <div class="card-pan">{{ cardData.pan || formatPan(cardData.uuid) }}</div>
+            <div class="card-meta">
+              <div class="meta-item">
+                <span>有效期</span>
+                <strong>{{ cardData.expiryDate || '-- / --' }}</strong>
+              </div>
+              <div class="meta-item">
+                <span>CVC</span>
+                <strong>{{ cardData.cvc2 || '***' }}</strong>
+              </div>
             </div>
           </div>
 
-          <div class="action-section">
-            <Mbutton :value="'查看余额'" type="primary" @submit="openBalanceModal" />
-            <Mbutton :value="'交易记录'" type="hollow" @submit="openTransactionModal" />
-            <Mbutton :value="'卡片充值'" type="hollow" @submit="openRefillModal" />
+          <div class="info-section">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">卡片ID</span>
+                <span class="value">{{ cardData.uuid || '-' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="label">卡片类型</span>
+                <span class="value">{{ cardData.type || '-' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="label">卡片状态</span>
+                <span class="value status" :class="getStatusClass(cardData.status)">
+                  {{ getStatusText(cardData.status) }}
+                </span>
+              </div>
+              <div class="info-item" v-if="cardData.pan">
+                <span class="label">卡号</span>
+                <p class="flex value">
+                  <span>{{ cardData.pan }}</span>
+                  <Mcopy class="ml-4" :value="cardData.pan" :show-icon="false" />
+                </p>
+              </div>
+              <div class="info-item" v-if="cardData.created_at">
+                <span class="label">创建时间</span>
+                <span class="value">{{ cardData.created_at }}</span>
+              </div>
+            </div>
+
+            <div class="action-section">
+              <Mbutton :value="'查看余额'" type="primary" @submit="openBalanceModal" />
+              <Mbutton :value="'交易记录'" type="hollow" @submit="openTransactionModal" />
+              <Mbutton :value="'卡片充值'" type="hollow" @submit="openRefillModal" />
+            </div>
           </div>
         </div>
       </div>
@@ -162,7 +177,6 @@ const handleRefillSuccess = () => {
 <style lang="scss" scoped>
 .card-detail-page {
   min-height: calc(100vh - 105px);
-  // background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .detail-container {
@@ -191,14 +205,16 @@ const handleRefillSuccess = () => {
 }
 
 .detail-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
 
   .mobile & {
-    padding: 24px 16px;
-    border-radius: 12px;
+    padding: 20px 14px;
+    border-radius: 16px;
   }
 }
 
@@ -206,93 +222,192 @@ const handleRefillSuccess = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32px;
+  margin-bottom: 22px;
+  gap: 12px;
+
+  .eyebrow {
+    color: #9fb2d6;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
 
   .title {
     font-size: 24px;
-    font-weight: 600;
-    color: #333;
+    font-weight: 800;
+    color: #f5f7ff;
 
     .mobile & {
       font-size: 20px;
     }
   }
+
+  .subtitle {
+    color: #9fb2d6;
+    font-size: 13px;
+    margin-top: 4px;
+  }
 }
 
 .card-content {
-  .info-section {
-    margin-bottom: 32px;
+  display: grid;
+  gap: 18px;
 
-    .info-item {
+  .card-preview {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(4, 7, 16, 0.9)),
+                linear-gradient(120deg, rgba(249, 115, 22, 0.24), rgba(14, 165, 233, 0.05));
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    .card-top {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #f5f5f5;
-      align-items: baseline;
+      align-items: center;
+      margin-bottom: 12px;
 
-      &:last-child {
-        border-bottom: none;
+      .tag {
+        padding: 6px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #f5f7ff;
+        font-size: 12px;
+        letter-spacing: 0.3px;
       }
 
-      .label {
-        white-space: nowrap;
-        font-size: 14px;
-        color: #666;
+      .status-pill {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+
+        &.active {
+          background: rgba(52, 211, 153, 0.2);
+          color: #34d399;
+          border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        &.blocked {
+          background: rgba(248, 113, 113, 0.2);
+          color: #fca5a5;
+          border-color: rgba(248, 113, 113, 0.35);
+        }
+
+        &.closed {
+          background: rgba(148, 163, 184, 0.2);
+          color: #cbd5e1;
+          border-color: rgba(148, 163, 184, 0.35);
+        }
       }
+    }
 
-      .value {
-        font-size: 14px;
-        color: #333;
-        font-weight: 500;
-        text-align: right;
+    .card-pan {
+      font-size: 22px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #f8fbff;
+    }
 
-        &.status {
-          padding: 4px 12px;
-          border-radius: 12px;
-          font-size: 12px;
+    .card-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      color: #d7deef;
 
-          &.active {
-            background: #e6f7ff;
-            color: #1890ff;
-          }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 12px;
 
-          &.blocked {
-            background: #fff1f0;
-            color: #ff4d4f;
-          }
-
-          &.closed {
-            background: #f5f5f5;
-            color: #999;
-          }
+        strong {
+          color: #f8fbff;
+          font-size: 14px;
+          letter-spacing: 0.2px;
         }
       }
     }
   }
 
-  .action-section {
+  .info-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 18px;
 
-    .mobile & {
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
 
-    .pc & {
-      flex-direction: row;
-      gap: 16px;
+    .info-item {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      padding: 12px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .label {
+        color: #9fb2d6;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .value {
+        font-size: 14px;
+        color: #f5f7ff;
+        font-weight: 700;
+        word-break: break-all;
+
+        &.status {
+          padding: 4px 10px;
+          border-radius: 10px;
+          font-size: 12px;
+          width: fit-content;
+
+          &.active {
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+          }
+
+          &.blocked {
+            background: rgba(248, 113, 113, 0.2);
+            color: #fca5a5;
+          }
+
+          &.closed {
+            background: rgba(148, 163, 184, 0.2);
+            color: #cbd5e1;
+          }
+        }
+      }
     }
 
-    :deep(.mbutton) {
-      .mobile & {
+    .action-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+
+      :deep(.mbutton) {
         width: 100%;
       }
-
-      .pc & {
-        flex: 1;
-      }
     }
+  }
+}
+
+@media (min-width: 769px) {
+  .detail-container {
+    padding: 32px;
   }
 }
 </style>

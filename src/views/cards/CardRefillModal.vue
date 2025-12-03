@@ -346,7 +346,7 @@ watch(() => props.modelValue, (newValue) => {
 .refill-modal-container {
   width: 100%;
   max-width: 500px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 16px 16px 0 0;
   display: flex;
   flex-direction: column;
@@ -364,13 +364,13 @@ watch(() => props.modelValue, (newValue) => {
     align-items: center;
     justify-content: space-between;
     padding: 20px 16px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
 
     .refill-modal-title {
       font-size: 18px;
       font-weight: 600;
-      color: #333;
+      color: #f5f7ff;
       margin: 0;
     }
 
@@ -379,14 +379,14 @@ watch(() => props.modelValue, (newValue) => {
       border: none;
       padding: 4px;
       cursor: pointer;
-      color: #666;
+      color: #9fb2d6;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: color 0.3s;
 
       &:hover {
-        color: #333;
+        color: #f5f7ff;
       }
     }
   }
@@ -405,17 +405,17 @@ watch(() => props.modelValue, (newValue) => {
         .form-label {
           display: block;
           font-size: 14px;
-          color: #666;
+          color: #9fb2d6;
           margin-bottom: 8px;
         }
 
         .amount-input-wrapper {
           display: flex;
           align-items: center;
-          border: 1px solid #e0e0e0;
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 8px;
           padding: 0 12px;
-          background: #fff;
+          background: rgba(255, 255, 255, 0.04);
           transition: border-color 0.3s;
 
           &:focus-within {
@@ -425,7 +425,7 @@ watch(() => props.modelValue, (newValue) => {
           .currency-symbol {
             font-size: 18px;
             font-weight: 600;
-            color: #333;
+            color: #f5f7ff;
             margin-right: 8px;
           }
 
@@ -436,7 +436,7 @@ watch(() => props.modelValue, (newValue) => {
             padding: 16px 0;
             font-size: 24px;
             font-weight: 600;
-            color: #333;
+            color: #f5f7ff;
             background: transparent;
 
             &::placeholder {
@@ -458,7 +458,7 @@ watch(() => props.modelValue, (newValue) => {
 
         .quick-amount-label {
           font-size: 14px;
-          color: #666;
+          color: #9fb2d6;
           margin-bottom: 12px;
         }
 
@@ -469,11 +469,11 @@ watch(() => props.modelValue, (newValue) => {
 
           .quick-amount-btn {
             padding: 12px;
-            border: 1px solid #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 8px;
-            background: #fff;
+            background: rgba(255, 255, 255, 0.04);
             font-size: 14px;
-            color: #333;
+            color: #f5f7ff;
             cursor: pointer;
             transition: all 0.3s;
 
@@ -514,7 +514,7 @@ watch(() => props.modelValue, (newValue) => {
         .loading-text,
         .error-text {
           font-size: 14px;
-          color: #999;
+          color: #9fb2d6;
         }
 
         .error-text {
@@ -524,7 +524,7 @@ watch(() => props.modelValue, (newValue) => {
 
       .refill-info {
         .info-card {
-          background: #fafafa;
+          background: rgba(255, 255, 255, 0.03);
           border-radius: 12px;
           padding: 20px;
           margin-bottom: 24px;
@@ -534,7 +534,7 @@ watch(() => props.modelValue, (newValue) => {
             justify-content: space-between;
             align-items: center;
             padding: 12px 0;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
             &:last-child {
               border-bottom: none;
@@ -553,12 +553,12 @@ watch(() => props.modelValue, (newValue) => {
 
             .info-label {
               font-size: 14px;
-              color: #666;
+              color: #9fb2d6;
             }
 
             .info-value {
               font-size: 16px;
-              color: #333;
+              color: #f5f7ff;
               font-weight: 500;
 
               &.highlight {
@@ -607,13 +607,13 @@ watch(() => props.modelValue, (newValue) => {
       .success-title {
         font-size: 20px;
         font-weight: 600;
-        color: #333;
+        color: #f5f7ff;
         margin-bottom: 8px;
       }
 
       .success-message {
         font-size: 14px;
-        color: #666;
+        color: #9fb2d6;
         margin-bottom: 32px;
       }
 
