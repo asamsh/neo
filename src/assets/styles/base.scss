@@ -1,0 +1,327 @@
+// 注意：工具类已移动到 utilities.scss，作为全局样式引入
+// 不再在这里引入 custom.scss，避免在每个 scoped 组件中重复打包
+// CSS 文件（index.css, animation.css, font.css）已在 App.vue 中直接引入
+
+// 主题色
+:root {
+  --theme-color: #667eea;
+  --similar-color: #1976D2;
+  --active-color:#1976D2;
+  --dark-color: #036669;
+  --bg-color1: #0C0C16;
+  --bg-color2: #212121;
+  --bg-color3: #414141;
+  --bg-color4: #535353;
+  --card-color1: #404040;
+  --font-color1: #111111;
+  --font-color2: #111111;
+  --font-color3: #6c757d;
+  --font-color4: #787f85;
+  --border-color1: #d8dadd;
+  --bs-success: #00c9a7;
+  --bs-yellow: #F2B441;
+}
+
+/*---- 全局样式文件 ----*/
+
+
+//默认边距
+$margins: 30px;
+
+//超出隐藏
+%otw {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+//超出换行
+%otp {
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow: hidden;
+}
+
+// flex 占位符
+%flex {
+  display: flex;
+}
+
+%flex-around {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+// 移除了重复的占位符定义，避免冲突
+
+%landscape-gradient {
+  background: linear-gradient(to right, var(--active-color), var(--similar-color));
+  /* 标准的语法 */
+  background: -o-linear-gradient(right, var(--active-color), var(--similar-color));
+  /*Opera 11.10+*/
+  background: -ms-linear-gradient(to right, var(--active-color), var(--similar-color));
+  /* IE 10 */
+  background: -moz-linear-gradient(to right, var(--active-color), var(--similar-color));
+  /*火狐*/
+  background: -webkit-linear-gradient(to right, var(--active-color), var(--similar-color));
+  /*Safari5.1 Chrome 10+*/
+  background: -webkit-gradient(linear, 0% 0%, 100% 0%, from(var(--active-color)), to(var(--similar-color)));
+  /*谷歌*/
+  background: -webkit-gradient(linear, 0% 0%, 100% 0%, from(var(--active-color)), to(var(--similar-color)));
+  /* Safari 4-5, Chrome 1-9*/
+}
+
+%portrait-gradient {
+  background: linear-gradient(to top, var(--active-color), var(--similar-color));
+  /* 标准的语法 */
+  background: -o-linear-gradient(to top, var(--active-color), var(--similar-color));
+  /*Opera 11.10+*/
+  background: -ms-linear-gradient(to top, var(--active-color), var(--similar-color));
+  /* IE 10 */
+  background: -moz-linear-gradient(to top, var(--active-color), var(--similar-color));
+  /*火狐*/
+  background: -webkit-linear-gradient(to top, var(--active-color), var(--similar-color));
+  /*Safari5.1 Chrome 10+*/
+  background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(var(--active-colorr)), to(var(--similar-color)));
+  /*谷歌*/
+  background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(var(--active-color)), to(var(--similar-color)));
+  /* Safari 4-5, Chrome 1-9*/
+}
+
+
+
+//输入框提示
+input::placeholder,
+textarea::placeholder {
+  color: #5e5e5e;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+
+.disable_btn {
+  color: #fff !important;
+  background: #cbd3d8 !important;
+}
+
+
+// 取消div,a等标签点击效果
+* {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+
+// 滚动条样式
+.scrollbar {
+
+  // 滚动条整体部分
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+    background-color: #adadad;
+  }
+
+  &::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    border: 0px solid transparent;
+
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: 1px 1px 5px rgba(163, 163, 163, 0.4) inset;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    min-height: 20px;
+    background-clip: content-box;
+    box-shadow: 0 0 0 5px rgba(76, 82, 87, 0.37) inset;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+
+// 鼠标聚焦样式
+.onHover {
+  cursor: pointer;
+}
+
+.onHover:hover {
+  color: var(--theme-color) !important;
+}
+
+// 统一页面容器样式
+.page-container {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+
+  // PC端统一最大宽度
+  @media (min-width: 769px) {
+    max-width: 1200px;
+  }
+
+  // 移动端全宽
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+// 统一页面内容容器样式
+.page-content-container {
+  // 移动端样式
+  @media (max-width: 768px) {
+    padding: 12px 12px;
+    padding-bottom: 76px; // 为底部 Tab 预留空间
+  }
+
+  // PC端样式
+  @media (min-width: 769px) {
+    padding-top: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+// 统一章节标题样式
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+// 统一卡片样式
+.page-card,
+.info-card,
+.balance-card,
+.transactions-card,
+.overview-card,
+.profile-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 24px 16px;
+    border-radius: 12px;
+  }
+}
+
+// 统一卡片头部样式
+.page-header,
+.info-header,
+.balance-header,
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+
+  .title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+
+    @media (max-width: 768px) {
+      font-size: 20px;
+    }
+  }
+}
+
+// 统一列表项样式
+.page-item,
+.overview-item,
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f5f5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .item-label,
+  .overview-label {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .item-value,
+  .overview-value {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+  }
+}
+
+// 统一状态样式
+.status-badge,
+.status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+
+  &.active,
+  &.status-success {
+    background: #e6f7ff;
+    color: #1890ff;
+  }
+
+  &.blocked,
+  &.status-rejected {
+    background: #fff1f0;
+    color: #ff4d4f;
+  }
+
+  &.closed {
+    background: #f5f5f5;
+    color: #999;
+  }
+
+  &.status-processing {
+    background: #e6f7ff;
+    color: #1890ff;
+  }
+}
+
+// 统一加载和空状态样式
+.loading-wrapper,
+.empty-wrapper {
+  text-align: center;
+  padding: 60px 20px;
+
+  .loading-text,
+  .empty-text {
+    font-size: 14px;
+    color: #999;
+  }
+}
+
+// 滤镜
+.filter_grey {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  -moz-filter: grayscale(100%);
+  -ms-filter: grayscale(100%);
+  -o-filter: grayscale(100%);
+  -webkit-filter: grayscale(1);
+  // filter:progid:DXImageTransform,Microsoft,BasicImage(grayscale=1);
+}

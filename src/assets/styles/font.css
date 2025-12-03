@@ -1,0 +1,27 @@
+@font-face {
+	font-family: 'PingFang SC';
+	src: local('PingFang SC'),
+		url('/fonts/PingFang-SC-Regular.woff2') format('woff2'),
+		url('/fonts/PingFang-SC-Regular.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Futura';
+	src: local('Futura'),
+		url('/fonts/Futura.woff2') format('woff2'),
+		url('/fonts/Futura.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+.ff-PingFangSC {
+	font-family: 'PingFang SC';
+}
+
+.ff-Futura {
+	font-family: 'Futura';
+}

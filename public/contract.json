@@ -1,0 +1,29 @@
+{
+  "_comment": "📝 运行时合约配置文件 - 可在打包后直接修改",
+  "_note": "此文件会在应用启动时自动加载，优先级高于 src/config/contracts.ts",
+  "_usage": "修改此文件后刷新页面即可生效，无需重新编译",
+  "contracts": {
+    "token": {
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "name": "USDT Token",
+      "type": "ERC20",
+      "chainId": 56
+    },
+    "batchTransfer_PGP": {
+      "address": "0xC8902E6b2DA3997BE363b37062F75946795AA609",
+      "name": "Batch Transfer Contract (PGP)",
+      "type": "BatchTransfer",
+      "chainId": 12343,
+      "description": "PGP Chain 批量转账合约",
+      "blockExplorerUrls": ["https://eco.elastos.io"]
+    },
+    "batchTransfer_BSC": {
+      "address": "0x7057F9e7d69A96647ccad195BAf5D57Fc75Be062",
+      "name": "Batch Transfer Contract (BSC)",
+      "type": "BatchTransfer",
+      "chainId": 56,
+      "description": "BSC 批量转账合约",
+      "blockExplorerUrls": ["https://bscscan.com"]
+    }
+  }
+}

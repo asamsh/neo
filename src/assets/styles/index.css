@@ -1,0 +1,311 @@
+/*  */
+.nowrap{
+  white-space: nowrap;
+}
+
+/********************************弹性盒模型********************************/
+.flex {
+  display: flex;
+  display: -o-flex;
+  display: -ms-flex;
+  display: -moz-flex;
+  display: -webkit-flex;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  display: -o-flex;
+  display: -ms-flex;
+  display: -moz-flex;
+  display: -webkit-flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  display: flex;
+  display: -o-flex;
+  display: -ms-flex;
+  display: -moz-flex;
+  display: -webkit-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-around {
+  display: flex;
+  display: -o-flex;
+  display: -ms-flex;
+  display: -moz-flex;
+  display: -webkit-flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+/********************************遮罩********************************/
+.model_01 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .5);
+  z-index: 3000;
+}
+
+/*遮罩背景*/
+/*遮罩背景动画*/
+.model-enter-from,
+.model-leave-to {
+  opacity: 0;
+}
+
+.model-leave-from,
+.model-enter-to {
+  opacity: 1;
+}
+
+.model-enter-active,
+.model-leave-active {
+  transition: opacity .5s;
+}
+
+/*底部弹出动画*/
+.listFade-enter-active,
+.listFade-leave-active {
+  transform: translate3d(0, 0, 0)
+}
+
+.listFade-enter-from,
+.listFade-leave-to {
+  transform: translate3d(0, 100%, 0);
+}
+
+.toast-enter-active {
+  transition: all .3s;
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.toast-enter {
+  transition: all .3s;
+  opacity: 0;
+  transform: translate3d(-50%, 100%, 0);
+}
+
+.toast-leave-active {
+  transition: all .3s;
+  opacity: 0;
+}
+
+/*
+  页面切换动画
+  */
+.slide-left-enter,
+.slide-right-leave-active {
+  opacity: 0;
+  -webkit-transform: translate(50px, 0);
+  transform: translate(50px, 0);
+}
+
+.slide-left-leave-active,
+.slide-right-enter {
+  opacity: 0;
+  -webkit-transform: translate(-50px, 0);
+  transform: translate(-50px, 0);
+}
+
+.slide-hidde-leave-active {
+  transition: all 0s !important;
+}
+
+.slide-hidde-enter {
+  transition: all 0s !important;
+}
+
+.slide-top-enter,
+.slide-buttom-leave-active {
+  opacity: 0;
+  -webkit-transform: translate(0, 100px);
+  transform: translate(0, 100px);
+}
+
+.slide-top-leave-active,
+.slide-buttom-enter {
+  opacity: 0;
+  -webkit-transform: translate(0, -100px);
+  transform: translate(0, -100px);
+}
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+}
+
+address,
+cite,
+dfn,
+em,
+var {
+  font-style: normal;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: couriernew, courier, monospace;
+}
+
+small {
+  font-size: 13px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  list-style: none
+}
+
+a,
+button,
+textarea,
+input {
+  outline: none !important;
+  border: none;
+  -webkit-tap-highlight-color: rgba(255, 0, 0, 0);
+}
+
+a:visited,
+a:active,
+a:link {
+  text-decoration: none;
+}
+
+sup {
+  vertical-align: text-top;
+}
+
+sub {
+  vertical-align: text-bottom;
+}
+
+legend {
+  color: #000;
+}
+
+fieldset,
+img {
+  border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+i {
+  font-style: normal;
+}
+
+html,
+body {
+  font-size: 12px;
+  min-height: 100%;
+  font-family: 'PingFang SC,Helvetica Neue', Helvetica, sans-serif;
+  position: relative;
+}
+
+
+.container {
+  /* height: 100vh; */
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: baseline;
+
+  .content {
+    width: 100%;
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: baseline;
+    box-sizing: border-box;
+  }
+}
+
+.maskBg {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  top: 0px;
+}
+
+.before2 {
+  position: relative;
+}
+
+.before2::before {
+  position: absolute;
+  content: '';
+  width: 2px;
+  height: 50%;
+  background-color: #dbdbdb;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.beforeAndafter {
+  position: relative;
+}
+
+.beforeAndafter::before {
+  position: absolute;
+  content: '';
+  width: 2px;
+  height: 50%;
+  background-color: #dbdbdb;
+  left: 33.3%;
+  transform: translate(-50%);
+}
+
+.beforeAndafter::after {
+  position: absolute;
+  content: '';
+  width: 2px;
+  height: 50%;
+  background-color: #dbdbdb;
+  left: 66.6%;
+  transform: translate(-50%);
+}

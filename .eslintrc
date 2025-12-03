@@ -1,0 +1,9 @@
+{
+    "plugins": ["i18n"],
+    "rules": {
+        "i18n/no-missing-translation": "error"
+    },
+    "globals": {
+        "storeToRefs": "readonly" // 告诉 ESLint storeToRefs 是一个全局变量
+    }
+}

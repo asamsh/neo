@@ -1,0 +1,147 @@
+<template>
+  <div class="top-nav flex" :style="{ background: bgColor, color: color }">
+    <div class="nav-left">
+      <!-- Tab 页面显示 Logo -->
+      <div v-if="showLogo" class="logo flex jc-center ai-center">
+        <span class="logo-text">Neo Bank</span>
+      </div>
+      <!-- 非 Tab 页面显示返回按钮 -->
+      <div v-else-if="backShow" class="goback flex jc-center" @click="isBack">
+        <Micon type="iconfanhui2" :size="24" />
+      </div>
+      <slot name="goback"></slot>
+    </div>
+    <div class="nav-center flex-1 flex jc-center ai-center">
+      <Micon v-if="iconShow && icon" :type="icon" :size="iconSize" class="nav-icon" />
+      <span v-if="titleShow">
+        {{ $route.meta.lang ? $t($route.meta.lang) : $route.meta.title }}
+      </span>
+      <slot name="title"></slot>
+    </div>
+    <div class="nav-right">
+      <template v-if="langShow">
+        <Language />
+      </template>
+      <slot name="right"> </slot>
+    </div>
+  </div>
+</template>
+<script>
+export default {
+  name: "TopNav",
+  props: {
+    bgColor: {
+      type: String,
+      reqire: false,
+      default: ''
+    },
+    color: {
+      type: String,
+      reqire: false,
+      default: '#333'
+    },
+    titleShow: {
+      type: Boolean,
+      reqire: false,
+      default: () => (true)
+    },
+    backShow: {
+      type: Boolean,
+      reqire: false,
+      default: () => (true)
+    },
+    langShow: {
+      type: Boolean,
+      reqire: false,
+      default: false
+    },
+    icon: {
+      type: String,
+      reqire: false,
+      default: ''
+    },
+    iconShow: {
+      type: Boolean,
+      reqire: false,
+      default: false
+    },
+    iconSize: {
+      type: [Number, Array],
+      reqire: false,
+      default: 24
+    },
+    showLogo: {
+      type: Boolean,
+      reqire: false,
+      default: false
+    }
+  },
+  methods: {
+    isBack() {
+      this.$router.go(-1);
+    }
+  }
+}
+</script>
+<style scoped lang="scss">
+.top-nav {
+  width: 100%;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 48px;
+  background: linear-gradient(359deg, #eef3fd 0%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 添加阴影，增强固定效果 */
+
+  .nav-left {
+    position: absolute;
+
+    .goback {
+      width: 70px;
+      height: 48px;
+
+      i {
+        font-size: 16px;
+      }
+
+      img {
+        width: 28px;
+      }
+    }
+
+    .logo {
+      min-width: 70px;
+      height: 48px;
+      padding-left: 12px;
+
+      .logo-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1890ff;
+      }
+    }
+  }
+
+  .nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    &>span {
+      font-size: 14px;
+    }
+
+    .nav-icon {
+      margin-right: 8px;
+    }
+  }
+
+  .nav-right {
+    position: absolute;
+    right: 12px;
+  }
+}
+</style>
