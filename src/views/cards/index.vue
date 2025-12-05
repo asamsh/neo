@@ -9,7 +9,7 @@
           <h2 class="title">我的卡片</h2>
           <p class="subtitle">虚拟/实体卡在这里集结，随时查看状态、余额与交易。</p>
         </div>
-        <Mbutton :value="'订购虚拟卡'" type="primary" size="small" @submit="goToOrderVirtual" />
+        <Mbutton class="order-btn" :value="'订购虚拟卡'" type="primary" size="small" @submit="goToOrderVirtual" />
       </div>
 
       <div v-if="loading && !cardsList.length" class="loading-wrapper">
@@ -18,7 +18,7 @@
 
       <div v-else-if="cardsList.length === 0" class="empty-wrapper">
         <div class="empty-text">暂无卡片</div>
-        <Mbutton :value="'订购虚拟卡'" type="primary" @submit="goToOrderVirtual" />
+        <Mbutton class="order-btn" :value="'订购虚拟卡'" type="primary" @submit="goToOrderVirtual" />
       </div>
 
       <div v-else class="cards-list">
@@ -140,6 +140,46 @@ const goToOrderVirtual = () => {
     color: #9fb2d6;
     font-size: 13px;
     max-width: 520px;
+  }
+}
+
+.order-btn {
+  :deep(.mbutton) {
+    min-width: 118px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #22d3ee, #8b5cf6);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 16px 30px rgba(139, 92, 246, 0.35), 0 10px 24px rgba(34, 211, 238, 0.28);
+    color: #f9fbff;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    
+    span {
+      white-space: nowrap;
+    }
+
+    &:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 36px rgba(139, 92, 246, 0.4), 0 12px 26px rgba(34, 211, 238, 0.32);
+      opacity: 0.95;
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 18px rgba(34, 211, 238, 0.25);
+      opacity: 0.9;
+    }
+  }
+
+  .mobile & :deep(.mbutton) {
+    height: 38px;
+    min-width: 108px;
+    padding: 0 14px;
+    font-size: 14px;
   }
 }
 

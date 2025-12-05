@@ -3,7 +3,7 @@
     <div class="nav-left">
       <!-- Tab 页面显示 Logo -->
       <div v-if="showLogo" class="logo flex jc-center ai-center">
-        <span class="logo-text">Neo Bank</span>
+        <img :src="logo" alt="Neo Bank" class="logo-img" />
       </div>
       <!-- 非 Tab 页面显示返回按钮 -->
       <div v-else-if="backShow" class="goback flex jc-center" @click="isBack">
@@ -27,6 +27,8 @@
   </div>
 </template>
 <script>
+import logo from '@/assets/img/neologo.png'
+
 export default {
   name: "TopNav",
   props: {
@@ -76,6 +78,11 @@ export default {
       default: false
     }
   },
+  data() {
+    return {
+      logo
+    }
+  },
   methods: {
     isBack() {
       this.$router.go(-1);
@@ -118,11 +125,13 @@ export default {
       min-width: 70px;
       height: 56px;
       padding-left: 12px;
+      padding-right: 8px;
 
-      .logo-text {
-        font-size: 18px;
-        font-weight: 700;
-        color: #e7ecff;
+      .logo-img {
+        height: 28px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
       }
     }
   }

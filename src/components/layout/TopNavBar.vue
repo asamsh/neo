@@ -2,6 +2,7 @@
   <div class="top-nav-bar" v-if="isPc" :style="{ left: leftOffset }">
     <div class="nav-left">
       <div class="logo">
+        <img :src="logo" alt="Neo Bank" class="logo-img" />
         <span class="logo-text" v-if="!currentPageTitle">Neo Bank</span>
         <span class="page-title" v-else>{{ currentPageTitle }}</span>
       </div>
@@ -25,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import logo from '@/assets/img/neologo.png'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useResponsive } from '@/composables'
@@ -98,6 +100,17 @@ const handleLogout = () => {
 
   .nav-left {
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .logo-img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+      }
+
       .logo-text {
         font-size: 20px;
         font-weight: 700;

@@ -31,7 +31,13 @@
         <div class="actions-grid">
           <div class="action-item" @click="goToAccount">
             <div class="action-icon account">
-              <Micon type="iconzhanghu" :size="32" />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="24" rx="7" ry="7" />
+                <circle cx="16.5" cy="22" r="5" />
+                <path d="M24.5 19h12" />
+                <path d="M24.5 25h9" />
+                <path d="M12 30c2.5-2.6 8-2.6 10.5 0" />
+              </svg>
             </div>
             <div>
               <div class="action-label">账户信息</div>
@@ -40,7 +46,12 @@
           </div>
           <div class="action-item" @click="goToAccountBalance">
             <div class="action-icon balance">
-              <Micon type="iconyue" :size="32" />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <ellipse cx="24" cy="15" rx="10.5" ry="4.5" />
+                <path d="M13.5 20.5v6c0 2.7 4.7 4.9 10.5 4.9s10.5-2.2 10.5-4.9v-6" />
+                <path d="M13.5 26.5v5.5c0 2.7 4.7 4.9 10.5 4.9s10.5-2.2 10.5-4.9v-5.5" />
+                <path d="M24 10v4" />
+              </svg>
             </div>
             <div>
               <div class="action-label">账户余额</div>
@@ -49,7 +60,13 @@
           </div>
           <div class="action-item" @click="goToCards">
             <div class="action-icon cards">
-              <Micon type="iconkapian1" :size="32" />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="12" y="12" width="26" height="18" rx="4" />
+                <rect x="10" y="18" width="26" height="18" rx="4" />
+                <path d="M14 22h10" />
+                <path d="M14 27h6" />
+                <path d="M30 28.5h4.5" />
+              </svg>
             </div>
             <div>
               <div class="action-label">我的卡片</div>
@@ -58,7 +75,13 @@
           </div>
           <div class="action-item" @click="goToTransactions">
             <div class="action-icon transactions">
-              <Micon type="iconjiaoyi" :size="32" />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M30.5 11 36 16.5 30.5 22" />
+                <path d="M12 16.5h24" />
+                <path d="M17.5 37 12 31.5 17.5 26" />
+                <path d="M36 31.5H12" />
+                <circle cx="24" cy="24" r="17" />
+              </svg>
             </div>
             <div>
               <div class="action-label">交易记录</div>
@@ -311,6 +334,19 @@ const goToTransactions = () => {
     box-shadow: 0 12px 26px rgba(34, 211, 238, 0.25);
     position: relative;
     z-index: 1;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    svg * {
+      stroke: #f8fbff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
 
     :deep(i) {
       color: #f8fbff;

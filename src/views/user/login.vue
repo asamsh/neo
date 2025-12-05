@@ -5,9 +5,14 @@
     <div class="login-container" :class="{ 'mobile': isMobile, 'pc': isPc }">
       <div class="login-shell page-card">
         <div class="visual-panel">
-          <div class="badge">登录</div>
+          <div class="logo-mark">
+            <img :src="neoLogo" alt="NEO BANK" class="logo-img" />
+          </div>
+          <div class="logo-subtitle">Digital Account Portal</div>
           <h2>进入账户</h2>
           <p>使用手机号/邮箱登录查看账户与卡片信息。</p>
+          <div class="glow-orb orb-1"></div>
+          <div class="glow-orb orb-2"></div>
         </div>
 
         <div class="login-card">
@@ -68,6 +73,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useResponsive, useUser } from '@/composables'
 import TopNav from '@/components/common/TopNav.vue'
 import Mbutton from '@/components/common/Mbutton.vue'
+import neoLogo from '@/assets/img/neologo.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -114,8 +120,8 @@ onMounted(() => {
   padding: 20px;
 
   &.mobile {
-    padding: 12px;
-    padding-top: 60px;
+    padding: 10px;
+    padding-top: 8px;
   }
 
   &.pc {
@@ -130,7 +136,7 @@ onMounted(() => {
 .login-shell {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
+  gap: 10px;
   align-items: stretch;
   width: 100%;
   background: rgba(255, 255, 255, 0.02);
@@ -140,12 +146,29 @@ onMounted(() => {
 }
 
 .visual-panel {
-  padding: 24px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(4, 7, 16, 0.9)),
+  padding: 12px 12px 14px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(4, 7, 16, 0.9)),
               linear-gradient(120deg, rgba(249, 115, 22, 0.22), rgba(14, 165, 233, 0.05));
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-size: 180% 180%;
+  animation: auroraShift 12s ease-in-out infinite alternate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.22), rgba(249, 115, 22, 0.18), rgba(34, 211, 238, 0.22));
+    mix-blend-mode: screen;
+    opacity: 0.7;
+    filter: blur(36px);
+    animation: sweep 5s linear infinite;
+    z-index: 0;
+  }
 
   .badge {
     display: inline-flex;
@@ -160,16 +183,74 @@ onMounted(() => {
   }
 
   h2 {
-    margin-top: 12px;
-    font-size: 26px;
+    margin-top: 4px;
+    font-size: 22px;
     font-weight: 800;
     color: #f5f7ff;
+    line-height: 1.2;
   }
 
   p {
-    margin-top: 8px;
+    margin-top: 4px;
     color: #d7deef;
-    line-height: 1.6;
+    line-height: 1.4;
+  }
+
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+
+    .logo-img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.4));
+    }
+  }
+
+  .logo-subtitle {
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: #9fb2d6;
+    text-transform: uppercase;
+  }
+
+  .brand-compact {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 2px;
+  }
+
+  .glow-orb {
+    position: absolute;
+    filter: blur(32px);
+    opacity: 0.82;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    animation: floatPulse 7s ease-in-out infinite, shimmer 9s linear infinite;
+  }
+
+  .orb-1 {
+    width: 220px;
+    height: 220px;
+    background: rgba(34, 211, 238, 0.4);
+    top: -20px;
+    right: -10px;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 200px;
+    height: 200px;
+    background: rgba(249, 115, 22, 0.35);
+    bottom: -30px;
+    left: -4px;
+    animation-delay: 1.5s;
   }
 }
 
@@ -182,20 +263,20 @@ onMounted(() => {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 
   .mobile & {
-    padding: 24px 16px;
+    padding: 18px 12px;
     border-radius: 12px;
   }
 }
 
 .login-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 
   .title {
     font-size: 24px;
     font-weight: 700;
     color: #f5f7ff;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 
     .mobile & {
       font-size: 20px;
@@ -214,13 +295,13 @@ onMounted(() => {
 
 .login-form {
   .form-group {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 
     .form-label {
       display: block;
       font-size: 14px;
       color: #d7deef;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 500;
 
       .required {
@@ -230,8 +311,8 @@ onMounted(() => {
 
     .form-input {
       width: 100%;
-      height: 48px;
-      padding: 0 16px;
+      height: 46px;
+      padding: 0 14px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       font-size: 14px;
@@ -253,13 +334,13 @@ onMounted(() => {
   }
 
   .form-actions {
-    margin-top: 20px;
+    margin-top: 16px;
     display: grid;
-    gap: 12px;
+    gap: 10px;
 
     :deep(.mbutton) {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 12px;
       font-size: 16px;
       font-weight: 600;
@@ -271,7 +352,7 @@ onMounted(() => {
   }
 
   .form-footer {
-    margin-top: 16px;
+    margin-top: 12px;
     text-align: center;
     font-size: 14px;
     color: #9fb2d6;
@@ -292,6 +373,51 @@ onMounted(() => {
   .login-shell {
     grid-template-columns: 1fr;
   }
+
+  .visual-panel {
+    padding: 8px 10px 10px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    min-height: auto;
+    .logo-mark { margin-top: 0;
+      .logo-img { height: 26px; }
+    }
+    .logo-subtitle { letter-spacing: 1px; font-size: 10px; margin-top: 0; }
+    h2 { margin-top: 4px; font-size: 18px; }
+    p { margin-top: 2px; font-size: 12px; line-height: 1.3; }
+    .glow-orb { display: block; filter: blur(18px); opacity: 0.9; }
+  }
+
+  .login-card {
+    padding: 20px 14px;
+  }
+
+  .login-container.mobile {
+    padding-top: 10px;
+  }
+}
+
+@keyframes floatPulse {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.6; }
+  50% { transform: translate3d(8px, -8px, 0) scale(1.05); opacity: 0.75; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { filter: blur(36px) hue-rotate(0deg); }
+  50% { filter: blur(32px) hue-rotate(10deg); }
+  100% { filter: blur(36px) hue-rotate(0deg); }
+}
+
+@keyframes sweep {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.25; }
+  50% { opacity: 0.6; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.25; }
+}
+
+@keyframes auroraShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 80% 30%; }
+  100% { background-position: 20% 80%; }
 }
 </style>
-

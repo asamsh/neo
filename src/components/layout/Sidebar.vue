@@ -2,7 +2,7 @@
   <div class="sidebar" v-if="isPc" :class="{ collapsed: isCollapsed }">
     <div class="sidebar-header">
       <div class="logo">
-       <img src="../../assets/img/default/logo.png" alt="logo" class="logo-img">
+       <img :src="logo" alt="Neo Bank" class="logo-img">
        <span class="logo-text">Neo Bank</span>
       </div>
       <div class="collapse-btn" @click="toggleCollapse">
@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import logo from '@/assets/img/neologo.png'
 import { ref, computed, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useResponsive } from '@/composables'
@@ -377,6 +378,7 @@ watch(() => route.path, () => {
         height: 42px;
         object-fit: contain;
         flex-shrink: 0;
+        filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
         transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                     height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                     transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
