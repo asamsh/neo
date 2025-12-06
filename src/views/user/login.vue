@@ -5,12 +5,14 @@
     <div class="login-container" :class="{ 'mobile': isMobile, 'pc': isPc }">
       <div class="login-shell page-card">
         <div class="visual-panel">
-          <div class="logo-mark">
-            <img :src="neoLogo" alt="NEO BANK" class="logo-img" />
+          <div class="visual-content">
+            <div class="logo-mark">
+              <img :src="neoLogo" alt="NEO BANK" class="logo-img" />
+            </div>
+            <div class="logo-subtitle">Digital Account Portal</div>
+            <h2>进入账户</h2>
+            <p>使用手机号/邮箱登录查看账户与卡片信息。</p>
           </div>
-          <div class="logo-subtitle">Digital Account Portal</div>
-          <h2>进入账户</h2>
-          <p>使用手机号/邮箱登录查看账户与卡片信息。</p>
           <div class="glow-orb orb-1"></div>
           <div class="glow-orb orb-2"></div>
         </div>
@@ -157,6 +159,9 @@ onMounted(() => {
   isolation: isolate;
   background-size: 180% 180%;
   animation: auroraShift 12s ease-in-out infinite alternate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &::after {
     content: '';
@@ -168,6 +173,16 @@ onMounted(() => {
     filter: blur(36px);
     animation: sweep 5s linear infinite;
     z-index: 0;
+  }
+
+  .visual-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 520px;
   }
 
   .badge {
@@ -251,6 +266,17 @@ onMounted(() => {
     bottom: -30px;
     left: -4px;
     animation-delay: 1.5s;
+  }
+
+  .pc & {
+    padding: 32px 32px 38px;
+    border-radius: 18px;
+
+    .visual-content { max-width: 540px; gap: 12px; }
+    .logo-mark .logo-img { height: 44px; }
+    .logo-subtitle { font-size: 13px; letter-spacing: 1.8px; }
+    h2 { font-size: 30px; margin-top: 10px; }
+    p { font-size: 15px; margin-top: 8px; line-height: 1.5; max-width: 520px; }
   }
 }
 
@@ -379,6 +405,8 @@ onMounted(() => {
     margin-bottom: 8px;
     border-radius: 12px;
     min-height: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
     .logo-mark { margin-top: 0;
       .logo-img { height: 26px; }
     }
